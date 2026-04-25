@@ -1,0 +1,61 @@
+ultrathink.
+
+This update is a refinement of the onboarding slides. Do NOT redesign unrelated parts of the app. Keep the premium-cute Mewve aesthetic and current color scheme. Only implement the changes specified below.
+
+CHANGE 1 — ENHANCE “Mewve” TITLE:
+- Use a slightly more distinctive premium font or subtle text effect for the word “Mewve” on the first slide.
+- Ensure it looks clean and elegant, not childish or overly decorative.
+
+CHANGE 2 — REMOVE SLIDE:
+- Remove the 4th onboarding slide (“Any other goals?”).
+- Adjust the slide count and navigation to skip that slide cleanly.
+- Ensure no gaps in progress indicators or logic after removal.
+
+CHANGE 3 — FIX BMI CALCULATION:
+- Correct the BMI formula so it works for both unit systems (imperial and metric).
+- When units are imperial (ft+lb): convert to meters and kilograms internally before calculating BMI.
+- When units are metric (cm+kg): use the values directly.
+- Ensure the calculation (BMI = kg / m^2) is accurate regardless of units.
+- When toggling units, convert both height AND weight values. The bug was due to weight not converting properly.
+- Recalculate and display the correct BMI immediately after toggling units.
+
+CHANGE 4 — IMPROVE UNIT TOGGLE UX:
+- Group units logically in the UI: put cm & kg together on one side, ft & lb on the other.
+- When the user flips units, smoothly convert both fields (height and weight).
+- Prevent any mismatch (like ft displayed next to kg).
+- The unit-switch should feel intuitive and keep the UI clean.
+
+CHANGE 5 — UPDATE BMI CAT IMAGE:
+- Replace the generated BMI cat image with a simpler stylized cat face, in the same Mewve mascot style.
+- Logic: if BMI is in normal range → show happy cat; if BMI is under/over range → show sad/concerning cat.
+- Keep the design minimal and consistent with existing mascot art.
+
+CHANGE 6 — POLISH SLIDE 11 GRAPH:
+- Redesign the progress graph using the attached inspiration as guidance.
+- Make all cat mascots (3-day, 7-day, 30-day) share a consistent art style.
+- Ensure the 30-day cat is positioned inside the graph/goal box neatly.
+- Clean up the chart style (smooth lines/curves, balanced layout).
+- Keep the chart looking premium and uncluttered.
+
+CHANGE 7 — REWRITE GRAPH PARAGRAPH:
+- Update the text under the graph with original wording.
+- Tone: encouraging, polished, motivating, beginner-friendly.
+- Convey that small consistent efforts lead to real progress with Mewve’s guidance.
+
+KEEP:
+- The existing Mewve branding and color palette.
+- Everything else in the onboarding flow that isn’t mentioned.
+- The current onboarding step structure (except removing slide 4).
+
+ACCEPTANCE CRITERIA:
+1. The “Mewve” title looks subtly more premium.
+2. Slide 4 (“Any other goals?”) is removed and onboarding flows smoothly.
+3. BMI calculation is correct for both metric and imperial units.
+4. Height and weight fields convert properly when toggling units.
+5. CM pairs with KG, and FT pairs with LB logically.
+6. BMI cat image changes: normal BMI shows happy cat, extreme BMI shows sad cat.
+7. The slide 11 graph looks more polished, and all cat icons share a consistent style.
+8. The paragraph under the graph is rewritten uniquely.
+9. No other parts of the onboarding were unintentionally changed.
+
+Make these changes carefully. The goal is a polished, bug-free onboarding experience that still feels very much like Mewve.

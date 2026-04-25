@@ -1,0 +1,67 @@
+Now I need to fully restyle the encouragement card on the home screen (which we just moved to sit below the top bar). This card will be called the "Daily Note." Do not touch any other part of the app.
+
+CARD STRUCTURE:
+
+1. OUTER CARD:
+   - Background: a subtle vertical gradient from #FFFFFF (top) to #FEF7F4 (bottom) — a very soft warm pink at the bottom
+   - Border-radius: 22px
+   - Padding: 1.25rem 1rem
+   - Border: 0.5px solid rgba(212, 83, 126, 0.08)
+   - The card should have a subtle drop shadow: 0 4px 16px rgba(0, 0, 0, 0.03)
+   - Full width of the content area with normal horizontal margins matching other cards
+
+2. TOP-RIGHT CONTEXT LABEL:
+   - Position absolute, top 14px, right 16px
+   - Text: "DAY 7 · REST" (this text should be dynamic based on the user's day — see logic section below)
+   - Font-size: 10px
+   - Letter-spacing: 0.7px
+   - Color: #C9A9B3
+   - Font-weight: 500
+
+3. MAIN CONTENT ROW (flex row with gap of 14px):
+
+   LEFT — MASCOT CONTAINER:
+   - A 72px × 72px circle
+   - Background: radial gradient, center #FBEAF0, outer edge #FFFFFF (about 85% of the way out)
+   - Inside this outer circle, a 62px inner circle with solid background #FDF2F5
+   - Inside the inner circle, the cat mascot image (use the existing cat illustration asset — I will replace with an animated version later, so make sure it's easy to swap)
+   - The mascot image should fill about 36px worth of visual space, centered
+   
+   SPARKLE ELEMENTS (these should be placed absolutely positioned relative to the mascot container):
+   - Large sparkle: 14px × 14px, positioned top: -2px, right: 2px, color #F4C0D1 — use a 4-point star SVG shape
+   - Small sparkle: 8px × 8px, positioned bottom: 4px, right: -2px, color #E8BCCB with 0.8 opacity — same star shape
+   - IMPORTANT: Leave the sparkles as generic SVG stars for now. I will replace them with custom illustrated sparkles that match the cat's art style later. Make the sparkle SVGs easy to swap out as image assets.
+
+   RIGHT — MESSAGE BLOCK:
+   - Top label: "A NOTE FROM MOCHI" — font-size 10px, letter-spacing 0.9px, color #C9849C, font-weight 500, margin-bottom 6px
+   - Main message: font-family should be a serif (use Georgia as fallback, but load "Fraunces" from Google Fonts as the primary — weight 400)
+     - Font-size: 17px
+     - Line-height: 1.35
+     - Color: #3D2832
+     - Margin-bottom: 8px
+   - Sub-message: font-size 13px, color #8A7680, line-height 1.5, italic styling
+   - The main message and sub-message will be dynamic and pulled from a message bank (defined in next prompt) — for now, use placeholder text:
+     - Main: "Today is for softness. Your body is listening."
+     - Sub: "Rest is where the real work gets finished."
+
+4. BOTTOM FOOTER ROW (separated by a thin divider above it):
+   - Divider: 0.5px solid rgba(212, 83, 126, 0.08), padding-top 12px, margin-top 14px
+   - Flex row, space-between:
+     - LEFT: Four small dots (5px × 5px, border-radius 50%, gap 4px between them)
+       - Dot 1: #D4537E (solid pink, represents today's note, active)
+       - Dot 2: #E8BCCB (lighter pink, represents recent)
+       - Dot 3: #F4DDE4 (lightest pink, represents older)
+       - Dot 4: #F4DDE4 (lightest pink)
+       - These dots hint at an archive of past notes
+     - RIGHT: Text "Tap to read →" — font-size 12px, color #C9849C, font-weight 500
+
+5. INTERACTION:
+   - The entire card should be tappable (cursor pointer)
+   - On tap, for now just console.log("Daily Note tapped") — we will build the expanded state in a later prompt
+   - Add a subtle press animation on tap: scale 0.98 for 100ms then back to 1.0
+
+6. MASCOT NAME:
+   - The cat mascot is named "Mochi" — this name should appear in the "A NOTE FROM MOCHI" label
+   - Store this as a configurable variable somewhere sensible (e.g., a constants file) so I can change the name easily later
+
+Do not change any other cards, the top bar, or the weekly tracker in this prompt. After this is styled correctly I will send the next prompt to build the message bank logic.

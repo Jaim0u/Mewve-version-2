@@ -1,0 +1,113 @@
+ultrathink.
+
+This is a targeted UI + routing + state bug-fix update for Mewve.
+Do NOT redesign the app.
+Keep the premium-cute Mewve aesthetic, spacing, palette, and mascot style.
+Only change what I explicitly request below.
+
+CURRENT STATE
+Today’s Focus behaviour is now correct (it doesn’t advance early) — keep that.
+But Replit still has NOT fixed a few critical usability bugs.
+
+TOP PRIORITY BUG — MUST FIX
+Users must be able to view AND edit past, present, and future workouts at any time.
+
+BUG A — CANNOT VIEW/EDIT OTHER WORKOUTS (PAST/FUTURE) RELIABLY
+Problem:
+- If I click into past or future workouts (e.g., via “View details”), it often routes me back to today’s workout instead.
+- It looks like the homepage play button / start session behaviour may be hijacking navigation.
+- I need to be able to open any workout day even if earlier workouts weren’t completed.
+- Even after finishing a workout, I still need to open it again to look back and edit.
+
+Required behaviour:
+- Remove any completion-order gating. Completion should NEVER block viewing/editing.
+- The user can ALWAYS:
+  - open past workouts
+  - open today’s workout
+  - open future workouts
+  - open completed workouts
+  - edit past workouts (logs/notes/sets/reps/swaps)
+  - edit future workouts (plan edits, swaps, notes)
+- “Start session” play button should ONLY open TODAY’S workout/session.
+- “View details” for any other day must open THAT specific day’s workout, not today.
+
+Implementation requirements (be explicit, no guessing):
+1) Update routing so Workout Detail is addressable by a specific identity:
+   - use a workoutId or a deterministic dayKey (e.g., planId + YYYY-MM-DD + dayIndex)
+   - the Workout Detail screen MUST load the workout by that ID/key
+   - do NOT default to “today” if a dayKey/workoutId is provided
+
+2) Fix homepage play button interference:
+   - Inspect the homepage play button / floating action button layering.
+   - Ensure it does NOT intercept taps meant for “View details” buttons or workout cards.
+   - If needed, fix z-index and hit-testing (pointer events) so only the actual play icon is clickable, not a huge invisible overlay.
+
+3) Ensure weekly bar day taps navigate correctly:
+   - Tapping a day must open that day’s detail using the correct dayKey/workoutId.
+   - Past days open past workouts, future days open future workouts.
+   - None of this should require completing previous days.
+
+4) Editing must be enabled everywhere:
+   - Past workouts: allow changing notes, set logs, and exercise swaps (if your app supports swaps).
+   - Future workouts: allow plan edits and notes.
+   - Completed workouts must still be openable and editable.
+
+BUG B — “CONTINUE WORKOUT” / “FINISH & SAVE WORKOUT” BUTTONS TOO BIG + OVERLAPPING
+Problem:
+- The buttons that appear after finishing an exercise or finishing a workout are too big in the Replit preview.
+- The homepage (or page layout) overlaps the bottom action area.
+- These need to be smaller, responsive, and feel premium.
+
+Required fix:
+- Make the bottom action bar and its buttons responsive:
+  - sensible button height (mobile-friendly, not huge)
+  - sensible padding
+  - max width on desktop so it doesn’t look oversized
+- Ensure content never hides behind the bottom action bar:
+  - add bottom padding to scroll containers equal to bar height
+  - include safe-area bottom padding on mobile
+- Confirm in Replit preview (desktop width) and mobile widths that no overlap happens.
+
+FEATURE C — NOTES PER EXERCISE (AND MUST SHOW IN WORKOUT OVERVIEW)
+You already added notes, but it’s missing an important UX detail.
+
+Required behaviour:
+- Each exercise has a notes field per workout instance.
+- Notes persist locally.
+- After I type notes in an exercise and go back to the Workout Plan overview:
+  - the notes I typed MUST be visible inside that exercise card
+  - specifically show a compact note snippet under the prescription line (e.g., under “2x8 ea”)
+  - keep it premium, small, and uncluttered (1–2 lines, then truncate)
+
+Implementation requirements:
+- Notes must be stored in the workout instance data model (not only local component state).
+- When notes are edited/saved, update central state/store so workout overview rerenders immediately.
+- Add a compact “Notes” preview area in the exercise card when notes exist.
+
+FEATURE D — EXERCISE LIBRARY ITEMS MUST OPEN EXERCISE DETAIL SCREEN
+I’m not adding the “Watch form” external link yet, but I still need this:
+
+Required behaviour:
+- Tapping an exercise in the Exercise Library opens an Exercise Detail screen.
+- Exercise Detail shows description, cues, mistakes, substitutions, etc. (existing content).
+- Do not block this flow behind “today session” routing.
+- “Watch form” button can be a placeholder (not implemented yet), but navigation to details must work now.
+
+KEEP (DO NOT CHANGE)
+- Keep Today’s Focus logic that waits until the calendar day changes.
+- Keep the completed state display on the Today card if it’s already correct.
+- Keep premium-cute Mewve design.
+- Do not redesign other screens.
+
+ACCEPTANCE TESTS — DO NOT FINISH UNTIL THESE PASS
+1) I can open any workout day (past/present/future) from weekly bar and “View details”.
+2) It never forces me into today unless I use the play/start-session button.
+3) Completion order never blocks access.
+4) Completed workouts remain viewable/editable.
+5) Past workouts remain viewable/editable.
+6) Future workouts remain viewable/editable.
+7) The bottom “continue/finish” buttons are smaller and responsive, and nothing overlaps them in Replit preview or mobile widths.
+8) After saving notes, the note snippet shows on the exercise card in the workout overview under the sets/reps line.
+9) Exercise Library: tapping any exercise opens Exercise Detail reliably.
+
+Be conservative and only implement what’s requested.

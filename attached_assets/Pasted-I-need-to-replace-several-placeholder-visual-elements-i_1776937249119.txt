@@ -1,0 +1,133 @@
+I need to replace several placeholder visual elements in the home screen with custom illustrated assets I've uploaded, and replace the profile avatar emoji with user initials. Do not touch any other screens or functionality.
+
+ASSETS UPLOADED:
+I've uploaded four new PNG assets to the project (in /public/images/ or equivalent asset directory — please locate them):
+1. mochi-hero.png — the main Mochi character (sitting, facing forward)
+2. mochi-workout.png — Mochi in workout attire (headband, towel, water bottle)
+3. mochi-rest.png — Mochi wrapped in a cozy blanket with tea cup
+4. flower-sakura.png — a watercolor cherry blossom flower
+
+All four are transparent PNGs in a soft watercolor illustration style. Preserve their transparency — do not add backgrounds behind them.
+
+---
+
+CHANGE 1 — DAILY NOTE CARD: Replace Mochi placeholder with mochi-hero.png
+
+In the Daily Note card on the home screen, there is currently a placeholder cat image inside the nested circle on the left of the card (inside the 62px inner circle with #FDF2F5 background).
+
+REPLACE this placeholder with the new asset: mochi-hero.png
+
+SIZING AND POSITIONING:
+- The image should fill approximately 85% of the inner circle (slightly larger than the current placeholder)
+- Center the image horizontally and vertically within the inner circle
+- Use object-fit: contain to preserve the aspect ratio
+- Do NOT crop the image — the full Mochi illustration should be visible
+- Keep the existing outer pink radial gradient circle (72px) and inner #FDF2F5 circle (62px) — these framing elements stay
+
+Keep the sparkle SVGs (large and small) positioned around the mascot exactly as they are now.
+
+---
+
+CHANGE 2 — GREETING: Add flower next to user's name
+
+In the top bar, after the user's first name in the greeting "Hi, [name]", add the flower-sakura.png image inline.
+
+POSITIONING:
+- The flower should appear immediately after the user's name, with a small gap (4-6px margin-left)
+- Size: 28px × 28px
+- Vertically centered with the greeting text (align-items: center on the container)
+- The flower should feel like a gentle punctuation to the greeting, not a dominant element
+
+IMPLEMENTATION:
+- Wrap the greeting in a flex container: display: flex; align-items: center; gap: 6px;
+- The greeting text and flower image sit side-by-side
+- Use object-fit: contain, preserve aspect ratio
+- No border, no background, no framing — just the flower image on its own
+
+---
+
+CHANGE 3 — WEEKLY BAR: Replace W and moon icons with custom Mochi assets
+
+In the weekly plan bar, the current "W" (workout) text character and crescent moon SVG need to be replaced with the custom illustrated icons.
+
+FOR WORKOUT DAYS:
+- Replace the "W" text character with the mochi-workout.png image
+- Image size: approximately 80% of the circle diameter it sits inside
+  - Today circle (32px): image should be ~26px
+  - Other circles (30px): image should be ~24px
+- Center the image within the day circle
+- Use object-fit: contain to preserve aspect ratio
+- Keep the existing circle backgrounds and borders (mint green for completed, pink ring for today, cream for upcoming, dashed for missed)
+
+FOR REST DAYS:
+- Replace the crescent moon SVG with the mochi-rest.png image
+- Same sizing rules as workout image (80% of circle diameter)
+- Center within the circle
+- Use object-fit: contain
+
+IMPORTANT OPACITY RULE:
+- For COMPLETED and TODAY states: full opacity (1.0)
+- For UPCOMING state: reduce image opacity to 0.5 — the upcoming Mochi icons should quietly recede into the background, matching the hierarchy we established previously
+- For MISSED state: do NOT show the Mochi image — continue showing the em-dash "—" as currently implemented
+
+SMALL-SIZE RENDERING:
+- At these small sizes (24-26px), the Mochi illustrations may lose fine detail. That's expected and acceptable — the silhouette and color should still read as "workout Mochi" vs "rest Mochi"
+- Make sure the image is crisp — use high-DPI versions if available, and apply image-rendering: -webkit-optimize-contrast; or similar for clarity
+- Do not add any shadows, effects, or borders to the images themselves
+
+---
+
+CHANGE 4 — PROFILE AVATAR: Replace cat emoji with user initials
+
+The top-right profile avatar currently shows a placeholder cat emoji inside a pink-framed circle. Replace this with a user initials display, which falls back gracefully when the user hasn't uploaded a custom profile picture.
+
+LOGIC:
+- If the user has uploaded a profile picture (stored somewhere in user state/profile — check existing user data structure):
+  - Display the uploaded image cropped to a circle, filling the 38px inner circle
+  - Use object-fit: cover to ensure it fills the circle without distortion
+- If the user has NOT uploaded a profile picture (default state):
+  - Display the user's initials as text
+
+INITIALS DISPLAY STYLING:
+- Extract initials from the user's display name:
+  - If user has first name + last name: use first letter of each (e.g., "James Smith" → "JS")
+  - If user has only a first name: use the first letter only (e.g., "James" → "J")
+  - If no name is set: fall back to a default single character (e.g., "—" or a simple dot)
+- Text styling:
+  - Font-family: same serif font used for the greeting (Fraunces or Georgia fallback)
+  - Font-size: 16px
+  - Font-weight: 500
+  - Color: #D4537E (brand pink)
+  - Letter-spacing: 0.5px
+  - Display centered within the 38px inner circle
+- The initials should feel intentional and premium — like a monogram, not a placeholder
+
+Keep everything else about the avatar container identical:
+- Outer 44px pink circle (#FBEAF0)
+- Thin outer ring border (0.5px solid rgba(212, 83, 126, 0.15))
+- Inner 38px circle (#FDF2F5)
+- Tappable, routes to Settings on tap
+- Press animation on tap (scale 0.98 for 100ms)
+
+---
+
+CHANGE 5 — VERIFY FINAL LOOK
+
+After making these changes, please verify the following visually:
+1. Mochi hero appears correctly inside the Daily Note card, fills the inner circle nicely, transparent background preserved
+2. Flower appears next to the user's name in the greeting, correctly sized and aligned
+3. Weekly bar shows custom Mochi illustrations for workout and rest days, with correct opacity for upcoming days (50%)
+4. Profile avatar shows user initials in the brand pink serif font, centered in the circle
+5. No visual regressions on any other part of the home screen (Today's Focus card, bottom nav, etc.)
+6. All images have transparent backgrounds — no white or cream boxes appearing behind the illustrations
+7. Images are crisp and not blurry at their display sizes
+
+DO NOT:
+- Modify the Daily Note card copy, logic, or message bank
+- Change the weekly bar layout, day letters, circle states, or color logic
+- Add any new features
+- Remove the sparkle SVGs around Mochi (keep them)
+- Alter the top bar structure beyond adding the flower and changing the avatar content
+- Touch any other screens (Progress, Exercises, Settings)
+
+If any asset path is unclear or the images aren't loading correctly, let me know the expected path and I will adjust the file locations.

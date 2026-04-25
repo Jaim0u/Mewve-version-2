@@ -1,0 +1,196 @@
+Update the existing CatFit app so the latest build clearly shows the premium personalization and trainer-programmed workout experience I asked for, instead of the older simpler version.
+
+Keep:
+- the current CatFit aesthetic
+- the same soft feminine palette
+- the same calm premium cute vibe
+- the same cat mascot
+- the same clean spacing and organized cards
+
+Do not redesign the brand.
+Do not make it cluttered or childish.
+
+Main changes I need to visibly appear in the app:
+- richer onboarding personalization
+- more customized workout plans
+- a much larger curated exercise library
+- more realistic trainer-style workout programming
+- better workout structure
+- more premium but still simple UX
+
+Expand onboarding with:
+- fitness level
+- main goal
+- preferred muscle focus
+- gym frequency
+- preferred workout style
+- cardio preference
+- workout duration preference
+
+Use these answers to generate a more personalized starter plan.
+
+Make workout plans vary clearly by goal:
+- lose weight = more cardio structure, beginner-friendly full-body/core emphasis, cardio matched to preference
+- gain muscle = more resistance training and progressive beginner strength structure
+- feel healthier = balanced sustainable strength + cardio
+- glutes focus = glute-biased lower body programming
+- machines = more machine-based choices
+- simple beginner = lower complexity
+- 2/3/4 day frequency = clearly different plan structures
+
+Expand the exercise library so it visibly contains many more curated exercises across:
+- glutes
+- legs
+- core
+- upper body
+- cardio
+
+Include examples like:
+- hip thrust
+- glute bridge
+- Romanian deadlift
+- leg press
+- goblet squat
+- split squat
+- Bulgarian split squat
+- cable kickback
+- seated abduction
+- hamstring curl
+- leg extension
+- step-up
+- dead bug
+- plank
+- side plank
+- cable crunch
+- reverse crunch
+- toe taps
+- pallof press
+- bird dog
+- lat pulldown
+- seated row
+- chest press machine
+- dumbbell shoulder press
+- assisted push-up
+- bicep curl
+- tricep rope pushdown
+- face pull
+- treadmill walk
+- incline treadmill walk
+- stationary bike
+- stair machine
+- elliptical
+
+For each exercise include:
+- name
+- muscle group
+- category
+- equipment type
+- sets
+- reps or duration
+- rest suggestion
+- coaching cue
+- common mistake
+- substitute movement
+- cat demo area
+- external demo link
+
+Upgrade workout structure so each workout includes visible sections like:
+- Warm-Up
+- Main Lifts
+- Accessories
+- Core / Finisher
+- Cardio if relevant
+- Cooldown note if relevant
+
+Make workouts feel like they were programmed by a thoughtful beginner fitness trainer:
+- sensible exercise order
+- proper warm-up before lifting
+- goal-specific structure
+- good glute exercise choices
+- realistic beginner core work
+- cardio that matches weight-loss goals
+- appropriate volume for beginners
+- no random filler exercises
+
+Upgrade the Home page so it visibly includes:
+- greeting with user name
+- assigned program summary
+- goal summary
+- today’s workout card
+- workout focus tags
+- workout duration estimate
+- quick start button
+- progress shortcut
+- streak / consistency widget
+- supportive cat message
+- short section explaining why today’s workout matches the user’s goal
+
+Upgrade the Workout Plan page so it visibly includes:
+- day title
+- plan type
+- goal focus
+- estimated time
+- warm-up
+- main lifts
+- accessories
+- core / cardio finishers
+- progress / completion states
+- clear tap targets into each exercise
+
+Upgrade the Exercise Detail page so it visibly includes:
+- exercise name
+- muscle group
+- equipment label
+- subtle cat demo motion
+- short note explaining why the exercise is in the plan
+- sets / reps / weight logger
+- completion toggles
+- rest timer suggestion
+- coaching cue
+- common mistake
+- substitute exercise
+- full demo button
+- next exercise CTA
+
+Upgrade the Exercises tab into a real library with:
+- many more exercises
+- search or filters by muscle group / goal / equipment
+- clean cards
+- same CatFit style
+
+Add premium but useful features only:
+- estimated session time
+- better section headers
+- cleaner filters
+- more polished workout cards
+- subtle progress and encouragement
+- weekly completion summary
+- session completion celebration
+- subtle cat reactions and motion
+
+Avoid:
+- clutter
+- fake AI features
+- advanced analytics
+- macros / calorie complexity
+- too many widgets
+- social features
+
+Persist locally:
+- onboarding answers
+- assigned plan
+- completed workouts
+- set / rep / weight logs
+- streak / weekly progress
+- saved exercises if implemented
+
+Most important:
+I need to SEE these changes clearly in the latest build. Do not leave the app looking like the old simpler version.
+
+After updating, review the app and make sure the new build visibly shows:
+- richer onboarding
+- bigger exercise library
+- more customized plans
+- warm-up and workout sections
+- more premium trainer-style programming
+- premium but uncluttered UX

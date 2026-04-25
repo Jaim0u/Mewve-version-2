@@ -1,0 +1,319 @@
+:::writing{variant=“standard” id=“41827”}
+You are updating the Mewve app home screen.
+Do not redesign the brand. Keep the existing Mewve identity: soft premium feminine fitness aesthetic, cat mascot, rounded cards, airy spacing, elegant serif moments, soft sans UI text, blush/pink palette, beginner-friendly emotional tone.
+
+Main goal
+
+Refactor the Home screen information architecture and layout hierarchy so it feels more intentional, premium, and emotionally designed.
+
+Current problem
+
+The current home screen feels too stacked in this order:
+	1.	hero
+	2.	plan
+	3.	streak
+	4.	hydration
+
+It works, but the grouping feels slightly random and less premium than it could be.
+
+New desired structure
+
+Reorganize the home screen into this order:
+	1.	Greeting + weekly strip
+	2.	Today’s Focus hero card
+	3.	Quick stats row containing:
+	•	Workout streak
+	•	Hydration
+	4.	Your Plan section
+	5.	Encouragement / Reflection section
+
+This should make the home screen feel more cohesive, more intentional, and more like a polished premium app.
+
+Important design rules
+	•	Keep the current Mewve color palette and overall branding
+	•	Keep the current bottom navigation
+	•	Keep the soft rounded cards and calm spacious feel
+	•	Keep the cat mascot usage tasteful and premium
+	•	Do not make it look more “techy,” “sporty,” or “hardcore”
+	•	Do not overcomplicate the layout
+	•	Prefer subtle refinement over dramatic redesign
+	•	Make the hierarchy clearer: the user should instantly understand what matters most today
+
+⸻
+
+HOME SCREEN REDESIGN INSTRUCTIONS
+
+1. Greeting + weekly strip section
+
+This should remain at the top and feel like the soft daily anchor.
+
+Keep:
+	•	Date
+	•	Greeting
+	•	Small mascot presence
+	•	Weekly strip/day selector
+
+Improve:
+	•	Make the greeting block feel slightly more intentional and less detached from the weekly strip
+	•	Tighten the vertical spacing between greeting and weekly strip so they feel like one composed section
+	•	Ensure the mascot feels integrated, not randomly pasted into the corner
+	•	Preserve the soft premium tone
+
+Desired result:
+
+This top area should feel like:
+	•	welcoming
+	•	calm
+	•	daily
+	•	personal
+	•	polished
+
+⸻
+
+2. Today’s Focus hero card
+
+This should remain the main hero of the page and be the most visually important card.
+
+Keep:
+	•	Section heading: “Today’s Focus”
+	•	Main daily workout/recovery card
+	•	Primary CTA button
+	•	Mascot support inside the card
+
+Improve:
+	•	Make this clearly the dominant section on the page
+	•	Slightly increase visual emphasis through spacing, size, or depth
+	•	Ensure the CTA feels like the primary action on the screen
+	•	Preserve the recovery/workout variants
+	•	Keep it emotionally warm and motivating, never aggressive
+
+Desired result:
+
+The user should instantly feel:
+	•	this is what I’m doing today
+	•	it looks achievable
+	•	it feels welcoming
+	•	I want to tap it
+
+⸻
+
+3. Quick stats row
+
+Below Today’s Focus, create a horizontal quick stats row with exactly two cards:
+
+Card A: Workout Streak
+
+Card B: Hydration
+
+These should sit side-by-side on mobile as a balanced row, with equal visual weight and consistent design language.
+
+3A. Workout Streak card
+
+Keep:
+	•	streak value
+	•	supportive tone
+
+Improve:
+	•	Make it feel more premium and less plain
+	•	Use a compact, elegant stat-card design
+	•	Add a little more emotional value, not just a number
+	•	Include a subtle icon treatment
+	•	Make the card visually match the hydration card in quality and refinement
+
+Suggested content structure:
+	•	small label: “Streak”
+	•	main stat: “3 days” or current value
+	•	small supportive subtext like:
+	•	“You’re building momentum”
+	•	“Consistency is growing”
+	•	“Keep it going”
+
+Do not make it too wordy.
+
+3B. Hydration card
+
+Keep:
+	•	hydration as a quick stat on the home page
+	•	visual sense of progress
+
+Improve:
+	•	Make it fit the quick-stats row instead of feeling like a full separate block
+	•	Keep it elegant and easy to scan
+	•	Show current progress clearly
+	•	Maintain the premium soft aesthetic
+	•	Make sure its design matches the streak card so the pair feels intentionally grouped
+
+Suggested content structure:
+	•	small label: “Hydration”
+	•	main stat like “1.5L / 3.0L”
+	•	compact progress bar or compact visual progress treatment
+	•	small quick-add interaction if it still works well in the smaller card size
+
+If the current hydration card is too large to fit nicely in a two-card row, redesign it into a more compact stat card while preserving usefulness.
+
+Quick stats row design goals:
+	•	balanced
+	•	clean
+	•	premium
+	•	glanceable
+	•	supportive
+	•	not crowded
+
+⸻
+
+4. Your Plan section
+
+Move the current plan/program card below the quick stats row.
+
+Keep:
+	•	phase/week context
+	•	program name
+	•	short explanation
+	•	premium lock/pro tag if needed
+	•	edit affordance if relevant
+
+Improve:
+	•	This section should now feel secondary to Today’s Focus and secondary to quick daily stats
+	•	Reduce its dominance slightly so it no longer competes with the hero card
+	•	Make the information easier to scan
+	•	Keep it premium and useful
+
+Desired result:
+
+This section should communicate:
+	•	here is the bigger plan
+	•	here is what your program is
+	•	it supports today’s action, but it is not the first thing to focus on
+
+⸻
+
+5. Encouragement / Reflection section
+
+Add a final section near the lower part of the home screen that gives the screen more emotional warmth and retention value.
+
+This can use existing data if available, or a placeholder supportive message component if needed.
+
+Possible formats:
+	•	short encouragement card
+	•	reflection card
+	•	“You showed up today” message
+	•	soft cat-supported emotional touchpoint
+	•	progress mindset card
+
+Tone:
+	•	reassuring
+	•	emotionally supportive
+	•	calm
+	•	non-judgmental
+	•	motivating without pressure
+
+Example directions:
+	•	“Small steps still count.”
+	•	“You’re building confidence, not just fitness.”
+	•	“Showing up is enough for today.”
+	•	“Consistency can be soft.”
+
+Design:
+	•	more breathable
+	•	softer than data cards
+	•	should feel like a companion moment, not another dashboard widget
+
+⸻
+
+VISUAL HIERARCHY RULES
+
+Apply these hierarchy principles throughout the home screen:
+
+Priority 1
+	•	Greeting + weekly strip
+	•	Today’s Focus hero card
+
+Priority 2
+	•	Quick stats row
+
+Priority 3
+	•	Your Plan
+
+Priority 4
+	•	Encouragement / Reflection
+
+Use spacing, card size, text scale, and visual emphasis to reinforce this order.
+
+Do not rely on color overload.
+Use hierarchy through:
+	•	spacing
+	•	card sizing
+	•	subtle shadow/depth
+	•	typography scale
+	•	clean grouping
+
+⸻
+
+LAYOUT REQUIREMENTS
+
+Mobile-first
+
+This redesign is for mobile first and must feel polished on iPhone-sized screens.
+
+Spacing
+	•	Increase intentional grouping between related sections
+	•	Reduce random-feeling gaps
+	•	Use consistent section spacing
+	•	Let the page breathe, but keep the flow tight and elegant
+
+Cards
+	•	Maintain rounded premium card style
+	•	Keep corners soft and luxurious
+	•	Use subtle shadow and depth, not harsh shadows
+	•	Keep white/light card surfaces with very soft tinting where appropriate
+
+Typography
+	•	Keep elegant serif for emotional/high-level headings if already used
+	•	Keep clean readable sans-serif for UI labels, stats, and body text
+	•	Make section titles and card content easier to scan
+
+⸻
+
+INTERACTION / UX NOTES
+	•	Preserve all existing working logic and navigation
+	•	Do not remove current functionality unless necessary
+	•	Refactor structure first, then styling refinement
+	•	Maintain responsiveness and touch friendliness
+	•	Ensure the quick stats cards still feel tappable and useful if interactive
+	•	Keep the primary CTA in Today’s Focus as the clearest action
+
+⸻
+
+IMPLEMENTATION NOTES
+
+Please:
+	1.	Update the Home screen component structure to match this new order
+	2.	Refactor the layout JSX accordingly
+	3.	Adjust card sizing and spacing classes for this new grouping
+	4.	Redesign the streak and hydration sections into a unified quick-stats row
+	5.	Keep the design system consistent with the rest of the app
+	6.	Do not break existing routing, state, or store logic
+	7.	Keep the code clean and production-ready
+
+If needed, create small reusable components for:
+	•	HomeQuickStatCard
+	•	HydrationMiniCard
+	•	StreakMiniCard
+	•	EncouragementCard
+
+But keep the implementation simple and cohesive.
+
+⸻
+
+FINAL OUTCOME
+
+The final home screen should feel:
+	•	more premium
+	•	more intentional
+	•	more cohesive
+	•	more emotionally designed
+	•	more elegant
+	•	more like a product people want to return to daily
+
+It should still feel unmistakably Mewve.
+:::

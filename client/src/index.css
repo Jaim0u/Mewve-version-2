@@ -1,0 +1,156 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Nunito', sans-serif;
+  --font-display: 'Quicksand', sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 8px);
+  --radius-2xl: calc(var(--radius) + 16px);
+  
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --shadow-soft: 0 4px 20px -2px rgba(230, 220, 215, 0.5);
+  --shadow-inner-soft: inset 0 2px 4px 0 rgba(230, 220, 215, 0.4);
+}
+
+/* LIGHT MODE - SOFT PASTEL PALETTE */
+:root {
+  --background: 34 50% 98%; 
+  --foreground: 220 10% 25%;
+  --card: 0 0% 100%;
+  --card-foreground: 220 10% 25%;
+  --border: 34 20% 90%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 10% 25%;
+  --primary: 340 70% 88%;
+  --primary-foreground: 340 40% 30%;
+  --secondary: 40 20% 92%;
+  --secondary-foreground: 220 10% 35%;
+  --muted: 34 30% 95%;
+  --muted-foreground: 220 5% 55%;
+  --accent: 20 60% 92%;
+  --accent-foreground: 20 40% 35%;
+  --destructive: 0 60% 85%;
+  --destructive-foreground: 0 50% 35%;
+  --input: 34 20% 90%;
+  --ring: 340 70% 88%;
+  --radius: 1.5rem;
+}
+
+.dark {
+  --background: 220 15% 15%;
+  --foreground: 34 30% 90%;
+  --card: 220 15% 20%;
+  --card-foreground: 34 30% 90%;
+  --border: 220 10% 30%;
+  --popover: 220 15% 20%;
+  --popover-foreground: 34 30% 90%;
+  --primary: 340 40% 60%;
+  --primary-foreground: 34 30% 95%;
+  --secondary: 220 10% 25%;
+  --secondary-foreground: 34 20% 80%;
+  --muted: 220 10% 25%;
+  --muted-foreground: 220 5% 65%;
+  --accent: 20 30% 25%;
+  --accent-foreground: 20 30% 85%;
+  --destructive: 0 40% 40%;
+  --destructive-foreground: 0 20% 90%;
+  --input: 220 10% 30%;
+  --ring: 340 40% 60%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground selection:bg-primary/30;
+    overscroll-behavior-y: none;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight text-foreground;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-white/40 shadow-soft;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes soft-bounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.02); }
+}
+@keyframes gentle-wave {
+  0%, 100% { transform: rotate(0deg); transform-origin: bottom center; }
+  25% { transform: rotate(-5deg); transform-origin: bottom center; }
+  75% { transform: rotate(5deg); transform-origin: bottom center; }
+}
+
+.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-soft-bounce { animation: soft-bounce 3s ease-in-out infinite; }
+.animate-gentle-wave { animation: gentle-wave 4s ease-in-out infinite; }
+/* ─── Daily Note + Top Bar tokens (light theme) ─────────────── */
+:root {
+  /* Daily Note card */
+  --note-card-bg-top: #FFFFFF;
+  --note-card-bg-bottom: #FEF7F4;
+  --note-card-border: rgba(212, 83, 126, 0.08);
+  --note-card-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+  --note-context-label: #C9A9B3;
+  --note-mascot-outer: #FBEAF0;
+  --note-mascot-inner: #FDF2F5;
+  --note-from-label: #C9849C;
+  --note-main-text: #3D2832;
+  --note-sub-text: #8A7680;
+  --note-divider: rgba(212, 83, 126, 0.08);
+  --note-dot-active: #D4537E;
+  --note-dot-recent: #E8BCCB;
+  --note-dot-old: #F4DDE4;
+  --note-tap-text: #C9849C;
+
+  /* Sparkles */
+  --sparkle-large: #F4C0D1;
+  --sparkle-small: #E8BCCB;
+
+  /* Status dots (Daily Note context label) */
+  --status-rest: #85B7EB;
+  --status-workout: #D4537E;
+  --status-done: #4A9B6B;
+
+  /* Top bar */
+  --top-bar-date: #A8A8A0;
+  --top-bar-greeting: #1E1E1C;
+  --avatar-bg: #FBEAF0;
+  --avatar-inner: #FDF2F5;
+  --avatar-ring: rgba(212, 83, 126, 0.15);
+}

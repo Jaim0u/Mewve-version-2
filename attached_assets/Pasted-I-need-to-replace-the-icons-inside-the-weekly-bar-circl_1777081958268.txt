@@ -1,0 +1,95 @@
+I need to replace the icons inside the weekly bar circles with minimal dots. Do not change anything else on the home screen.
+
+REPLACE the current session icons (sparkles, dumbbells, moons, or whatever currently appears inside the day circles) with simple dots, using a filled vs hollow treatment to distinguish workout from rest.
+
+---
+
+WORKOUT DAY DOT (filled):
+- A solid filled circle
+- Diameter: 8px
+- Border-radius: 50%
+- Color varies by state (see state rules below)
+- Centered inside the day circle
+
+REST DAY DOT (hollow):
+- A hollow/outlined circle (just an outline, transparent center)
+- Diameter: 8px
+- Border-radius: 50%
+- Border: 1.5px solid (color varies by state)
+- Background: transparent
+- Centered inside the day circle
+
+---
+
+STATE RULES — DOT COLORS BY DAY STATE:
+
+For TODAY (the active current day, not yet completed):
+- Day circle: 32px × 32px, white background, 1.5px pink border (#D4537E)
+- Workout dot: filled, color #D4537E (brand pink), 8px
+- Rest dot: hollow, 1.5px border in #D4537E, 8px
+- Day letter above: #D4537E, font-weight 600
+- Pink 4px dot below the circle (this stays as-is)
+
+For COMPLETED days (workout was successfully done):
+- Day circle: 30px × 30px, mint green background (#E8F4EC), no border
+- DO NOT show the workout/rest dot — instead show the green checkmark SVG (this is unchanged from before):
+  - Path: M2.5 6 L5 8.5 L9.5 3.5
+  - Stroke #4A9B6B, stroke-width 1.6, fill none, rounded linecaps
+  - Size: 12px × 12px, centered
+- Day letter above: #A8A8A0, font-weight 500
+- Rationale: completed days don't need to communicate "what type of day" anymore — they just need to communicate "done"
+
+For UPCOMING days (future scheduled days):
+- Day circle: 30px × 30px, soft cream background (#FAF8F4), no border
+- Workout dot: filled, color #C8C4BB (soft warm grey), 8px
+- Rest dot: hollow, 1.5px border in #C8C4BB, 8px
+- Day letter above: #C8C4BB, font-weight 500
+- Important: upcoming dots should feel quiet and recessive — they're informational, not attention-grabbing
+
+For MISSED days (past scheduled days that weren't completed):
+- Day circle: 30px × 30px, soft cream background (#FAF8F4), 0.5px DASHED border rgba(0,0,0,0.15)
+- DO NOT show the workout/rest dot — instead show an em-dash "—" character:
+  - Color: #C8C4BB
+  - Font-size: 12px
+  - Centered
+- Day letter above: #C8C4BB, font-weight 500
+- Gentle, not punishing — keep this state quiet and forgiving
+
+---
+
+VISUAL HIERARCHY CHECK:
+
+After making this change, the weekly bar should have a clear visual hierarchy from loudest to quietest:
+1. TODAY — pink ring + pink dot inside + pink letter + pink dot below = LOUDEST, eye goes here first
+2. COMPLETED — mint background + green check = clearly "done" at a glance
+3. MISSED — dashed border + em-dash = clearly "passed without completion" but gentle
+4. UPCOMING — soft cream + faded grey dot = QUIETEST, visually recedes
+
+Each state should be instantly distinguishable from the others without the user needing to think.
+
+---
+
+WHAT TO REMOVE:
+
+- Remove any dumbbell SVGs from the weekly bar
+- Remove any sparkle/star SVGs from the weekly bar  
+- Remove any crescent moon SVGs from the weekly bar
+- Remove any custom Mochi PNG references from the weekly bar (keep these PNGs in the project for use elsewhere — just don't render them in the weekly bar)
+
+The weekly bar should now use ONLY:
+- Filled pink dot (workout day, today or upcoming)
+- Hollow pink-bordered dot (rest day, today or upcoming)
+- Green checkmark SVG (completed days, regardless of session type)
+- Em-dash character (missed days)
+
+---
+
+DO NOT:
+
+- Change the day letters above the circles
+- Change the "THIS WEEK" header or "X of 7 days" counter
+- Change the "today" pink dot below the circle
+- Modify the Daily Note card, top bar, or any other element on the home screen
+- Touch any other screens
+
+After this change, screenshot the home screen and verify the weekly bar reads clearly at a glance.

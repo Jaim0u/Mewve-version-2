@@ -1,0 +1,67 @@
+Final polish pass on the home screen top section (top bar, Daily Note card, weekly plan bar). No new features — just refinements and micro-interactions.
+
+1. FONT LOADING:
+   - Load "Fraunces" from Google Fonts for the serif (used in the Daily Note main message and greeting)
+   - Font weights needed: 400, 500
+   - Make sure it's loaded with font-display: swap so there's no flash of invisible text
+   - Fallback stack: 'Fraunces', Georgia, 'Times New Roman', serif
+
+2. DAILY NOTE CARD ENTRANCE ANIMATION:
+   - On first load of the day (first app open of the day), the Daily Note card should:
+     - Fade in from opacity 0 to 1
+     - Scale from 0.96 to 1.0
+     - Duration: 500ms, easing: ease-out
+     - Delay: 200ms after page load
+   - On subsequent opens the same day, no animation — card appears immediately
+   - Track this in the same daily cache as the message itself
+
+3. SPARKLE ANIMATION:
+   - The large sparkle (top-right of mascot) should have a very subtle twinkle animation:
+     - Opacity oscillates between 0.7 and 1.0
+     - Scale oscillates between 0.95 and 1.05
+     - Duration: 3 seconds per cycle, infinite, ease-in-out
+   - The small sparkle should do the same but offset by 1.5 seconds (so they don't twinkle in sync)
+   - This gives the card subtle life even before the animated cat is added
+
+4. CARD PRESS FEEDBACK:
+   - When the Daily Note card is tapped:
+     - Scale to 0.98 for 100ms
+     - Return to 1.0 with slight easing
+   - When the user profile avatar is tapped:
+     - Same press scale
+   - When a weekly tracker day circle is tapped:
+     - Same press scale
+
+5. CONTEXT LABEL REFINEMENT:
+   - The "DAY 7 · REST" label in the top-right of the Daily Note card
+   - Add a tiny colored dot (6px) before the text, colored based on status:
+     - REST day: dot color #85B7EB (soft blue)
+     - WORKOUT day: dot color #D4537E (pink)
+     - DONE (completed today): dot color #4A9B6B (green)
+   - The dot should have the same twinkle timing as the sparkles but more subtle (opacity 0.7 to 1.0 only)
+
+6. SPACING AUDIT:
+   - Between top bar and Daily Note card: 1.25rem
+   - Between Daily Note card and weekly plan bar: 1rem
+   - Between weekly plan bar and the next card (Today's Focus): 1rem
+   - Horizontal padding on the home screen: 1rem on both sides
+   - All cards should have identical horizontal alignment
+
+7. DARK MODE READY:
+   - Make sure all colors used are easy to swap for a future dark mode
+   - Store them as CSS variables or theme tokens (e.g., --color-card-bg, --color-note-text, etc.)
+   - Do not actually build dark mode yet — just make the colors tokenizable
+
+8. ACCESSIBILITY:
+   - Profile avatar needs aria-label "Open settings" (or "Open profile" — user to decide later)
+   - Daily Note card needs aria-label "Today's note from Mochi, tap to read"
+   - Each weekly day circle needs aria-label like "Monday, completed" or "Today, Thursday" or "Friday, upcoming"
+   - Sparkle SVGs should have aria-hidden="true" since they're decorative
+
+9. FINAL VISUAL CHECK:
+   - Verify the Daily Note card background gradient renders smoothly (no banding)
+   - Verify the mascot is perfectly centered in its nested circles
+   - Verify the four archive dots are vertically aligned with the "Tap to read →" text
+   - Verify the weekly tracker day circles are evenly spaced
+
+Do not add any new features beyond what I've listed. After this polish pass, the Daily Note feature is ready for screenshot and website showcase.

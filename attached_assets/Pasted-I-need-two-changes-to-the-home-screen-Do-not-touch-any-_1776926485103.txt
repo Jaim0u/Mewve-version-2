@@ -1,0 +1,173 @@
+I need two changes to the home screen. Do not touch any other screens or features.
+
+---
+
+CHANGE 1 — DAILY NOTE CARD CONTEXT LABEL
+
+In the top-right corner of the Daily Note card, the label currently reads "DAY 1 · WORKOUT" (or "DAY X · REST" depending on context). 
+
+REMOVE the day number entirely. The label should now only show the session type, with a colored dot before the text.
+
+Format it as: [dot] [TYPE]
+
+The three possible states:
+- Rest day (not completed yet): dot color #85B7EB (soft blue), text "REST DAY"
+- Workout day (not completed yet): dot color #D4537E (pink), text "WORKOUT DAY"
+- Completed today (either type): dot color #4A9B6B (green), text "COMPLETE"
+
+Styling stays the same as before:
+- Position: absolute, top 14px, right 16px
+- Font-size: 10px
+- Letter-spacing: 0.7px
+- Color: #C9A9B3
+- Font-weight: 500
+- The colored dot should be 6px × 6px, border-radius 50%, margin-right 5px from the text
+- The dot should keep its existing twinkle animation (opacity 0.7 to 1.0, matched to sparkle timing)
+
+The logic for deciding which label to show:
+- If hasCompletedTodayWorkout → "COMPLETE" with green dot
+- Else if isRestDay → "REST DAY" with blue dot
+- Else → "WORKOUT DAY" with pink dot
+
+Remove any day counter logic from the Daily Note card entirely. It should never display a day number.
+
+---
+
+CHANGE 2 — WEEKLY BAR REFINEMENTS
+
+The weekly bar component (sitting below the Daily Note card) needs these specific refinements. Do not rebuild it from scratch — modify the existing component.
+
+A. HEADER ROW (top of the weekly bar card):
+
+Currently the header only shows "THIS WEEK" on the left and "X of 7 days" on the right. Make these changes:
+
+- The "THIS WEEK" text on the left should now be TAPPABLE
+- Add a small chevron arrow (›) immediately after the text, with 4px gap
+- The chevron should be an inline SVG, 10px × 10px, stroke color matching the text, stroke-width 1.2, rounded linecaps
+- Change the color of "THIS WEEK" text from #A8A8A0 to #6B6660 (darker, reads as interactive)
+- The chevron should also be #6B6660
+- On tap, for now just console.log("Open calendar view") — we will wire up the full calendar expansion in a separate future prompt
+- Add press feedback on tap: scale 0.98 for 100ms
+
+The right-side progress text ("2 of 7 days" or whatever) stays the same in color and position, but update the logic:
+- If 0 completed, show "Just getting started"
+- If all 7 completed, show "Week complete ✓" (with a small check character)
+- Otherwise show "X of 7 days"
+
+B. DAY CIRCLE LAYOUT — LETTER POSITION:
+
+Currently the day letter sits ABOVE the circle. Keep it there — that's correct. Just verify spacing:
+- Day letter: margin-bottom 5px from the circle
+- Font-size: 10px
+- Flex-column, centered, gap 5px
+
+C. DAY CIRCLE STATES — FOUR VARIANTS:
+
+Rebuild the four state variants with these exact specs:
+
+VARIANT 1 — TODAY (active day, not yet completed):
+- Container: width 32px, height 32px (slightly larger than others)
+- Background: #FFFFFF (white, not filled)
+- Border: 1.5px solid #D4537E (pink ring)
+- Inside: the session icon (W for workout, crescent moon for rest — see icon specs below)
+- Icon color: #D4537E (pink)
+- Day letter above: color #D4537E, font-weight 600 (bolder than others)
+- A small 4px × 4px pink dot (#D4537E) positioned absolutely 7px BELOW the circle, horizontally centered
+- This is the ONLY day that should have the dot below
+
+VARIANT 2 — COMPLETED (past day where workout was done):
+- Container: width 30px, height 30px
+- Background: #E8F4EC (mint green)
+- No border
+- Inside: green checkmark SVG
+  - Size 12px × 12px
+  - Path: M2.5 6 L5 8.5 L9.5 3.5
+  - Stroke: #4A9B6B, stroke-width 1.6, fill none, rounded linecaps
+- Day letter above: color #A8A8A0, font-weight 500
+
+VARIANT 3 — UPCOMING (future scheduled day):
+- Container: width 30px, height 30px
+- Background: #FAF8F4 (very soft warm cream)
+- No border
+- Inside: the session icon at REDUCED visual weight
+  - Icon color: #A8A8A0
+  - Icon opacity: 0.5
+- Day letter above: color #C8C4BB, font-weight 500
+- Important: upcoming days should VISUALLY RECEDE. Your eye should go to today and completed days first.
+
+VARIANT 4 — MISSED (past day where scheduled workout was not done):
+- Container: width 30px, height 30px
+- Background: #FAF8F4
+- Border: 0.5px DASHED rgba(0, 0, 0, 0.15)
+- Inside: a small em-dash "–" character
+  - Font-size 12px
+  - Color: #C8C4BB
+- Day letter above: color #C8C4BB, font-weight 500
+- No red, no X, no punishment framing — this is intentionally gentle
+
+D. SESSION ICONS INSIDE CIRCLES:
+
+Two icon types based on day type:
+
+WORKOUT ICON — letter "W":
+- Rendered as a text character, not an SVG
+- Font-size: 11px
+- Font-weight: 600
+- Color varies by state (see above)
+
+REST ICON — crescent moon:
+- SVG, 12px × 12px
+- Path for crescent: M9 3 A 4.5 4.5 0 1 0 9 9 A 3.5 3.5 0 1 1 9 3 Z
+- Fill color varies by state
+- IMPORTANT: Leave this as an SVG for now. Mark it with a clear comment like `// TODO: replace with illustrated moon asset` — I will replace both the W and the moon with custom illustrated assets in Mochi's art style later. Make them easy to swap out.
+
+E. TAP INTERACTIONS:
+
+Each day circle should be tappable with these behaviors:
+- On tap, scale to 0.95 for 120ms then back to 1.0 (slightly more pronounced than other taps since these are small targets)
+- For TODAY: no action on tap (already the active day) — just the press animation
+- For COMPLETED: console.log("Show workout details for [day letter]") — we'll build the detail view later
+- For UPCOMING: console.log("Show scheduled workout for [day letter]")
+- For MISSED: console.log("Show gentle message for missed [day letter]")
+
+F. HAPTIC FEEDBACK:
+
+Add a single light haptic tick on tap of any day circle (iOS: UIImpactFeedbackGenerator .light equivalent). If the platform doesn't support haptics, skip silently without error.
+
+G. DATA STRUCTURE:
+
+The component should accept a weekData prop as an array of 7 objects. Each object:
+{
+  dayLetter: "M" | "T" | "W" | "T" | "F" | "S" | "S",
+  sessionType: "workout" | "rest",
+  status: "completed" | "today" | "upcoming" | "missed"
+}
+
+If no real data is available yet, mock it with this example:
+[
+  { dayLetter: "M", sessionType: "workout", status: "completed" },
+  { dayLetter: "T", sessionType: "workout", status: "completed" },
+  { dayLetter: "W", sessionType: "workout", status: "today" },
+  { dayLetter: "T", sessionType: "rest", status: "upcoming" },
+  { dayLetter: "F", sessionType: "workout", status: "upcoming" },
+  { dayLetter: "S", sessionType: "rest", status: "upcoming" },
+  { dayLetter: "S", sessionType: "rest", status: "upcoming" }
+]
+
+H. VISUAL HIERARCHY CHECK:
+
+When you're done, verify the following:
+- The eye goes to TODAY first (pink hollow circle, slightly larger, pink letter, dot below)
+- Then registers COMPLETED days (mint green with checkmark)
+- Then UPCOMING days quietly fade into the background
+- The weekly bar should NOT compete with the Daily Note card above it — the Note is the hero, the bar is quiet support
+
+---
+
+DO NOT:
+- Build the expanded calendar view yet — that's a separate future prompt
+- Change the Daily Note card's styling except for the context label fix in Change 1
+- Change the top bar, Today's Focus, or any other component
+- Add any new features beyond what's listed
+
+After these changes are live, the weekly bar and Daily Note should both feel refined and coherent.

@@ -1,0 +1,187 @@
+I need to build the expanded/full-screen state of the Daily Note card. Currently when the user taps the Daily Note card on the home screen, nothing happens (or it just console.logs). I need to build out the actual interaction.
+
+CORE BEHAVIOR:
+
+When the user taps the Daily Note card or the "Tap to read →" text, an expanded view opens that takes over most of the screen. The user reads the note in a calm, focused way, and taps "Noted ✓" to dismiss. Tapping outside the card (or the X button) also dismisses it.
+
+This is the most important emotional moment in the app — it should feel like a ritual, not a modal.
+
+---
+
+EXPANDED VIEW STRUCTURE:
+
+OVERLAY:
+- Full-screen overlay with a soft warm cream background (#FAF6F1) at 95% opacity
+- Behind the overlay, the home screen is still visible but blurred slightly (backdrop-filter: blur(8px))
+- The overlay fades in over 300ms when the card is tapped
+- Tapping anywhere on the overlay (outside the expanded card) dismisses it
+
+CLOSE BUTTON:
+- Small close button in the top-right of the overlay
+- 32px circular button, background rgba(255,255,255,0.7) with a thin border
+- Inside: a simple X SVG (12px, color #8A7680)
+- Position: top: 16px, right: 16px (with safe area considerations)
+- Tappable to dismiss
+
+EXPANDED CARD CONTENT:
+
+The expanded card is the spiritual successor to the home screen Daily Note card, but bigger, more luxurious, more full of breathing room.
+
+Container:
+- Width: 90% of screen width, max-width 380px
+- Centered horizontally and vertically on the overlay
+- Background: linear gradient from #FFFFFF (top) to #FEF7F4 (bottom) — same as the home card but more saturated at the bottom
+- Border-radius: 28px (slightly more than the resting card)
+- Padding: 32px 24px
+- Border: 0.5px solid rgba(212, 83, 126, 0.1)
+- Drop shadow: 0 12px 40px rgba(0, 0, 0, 0.08) — more pronounced than the resting card
+- Animation: scales from 0.95 to 1.0 and fades in over 400ms, with a slight delay (100ms after the overlay starts fading)
+
+Top label:
+- "A NOTE FROM MOCHI" — same styling as the resting card but slightly larger
+- Font-size: 11px
+- Letter-spacing: 1px
+- Color: #C9849C
+- Font-weight: 500
+- Centered horizontally
+- Margin-bottom: 24px
+
+Mochi:
+- The hero Mochi PNG (mochi-hero.png) — the SAME image used on the resting card
+- Container: 120px × 120px circle with the same radial gradient (center #FBEAF0, outer #FFFFFF)
+- Inner circle: 108px with #FDF2F5 background
+- Mochi image fills 90% of the inner circle
+- Centered horizontally
+- Margin-bottom: 24px
+- Sparkles around her — same SVG sparkles as the resting card but slightly larger:
+  - Large sparkle: 20px, top-right of mascot circle, color #F4C0D1
+  - Small sparkle: 12px, bottom-left of mascot circle, color #E8BCCB at 0.8 opacity
+- Sparkles should have the same gentle twinkle animation as the resting card
+
+Main message:
+- The same dynamic message text from getDailyNote() — pull the SAME message that's currently shown on the home card (it should be cached for the day, so it's the identical message)
+- Font-family: Fraunces (serif), with Georgia fallback
+- Font-size: 24px (larger than resting card's 17px)
+- Line-height: 1.35
+- Color: #3D2832
+- Font-weight: 400
+- Text-align: center
+- Margin-bottom: 16px
+
+Sub-message:
+- Same dynamic sub-message from getDailyNote()
+- Font-size: 16px (larger than resting card's 13px)
+- Color: #8A7680
+- Line-height: 1.5
+- Font-style: italic
+- Text-align: center
+- Margin-bottom: 32px
+
+Date line:
+- A small line showing "Saturday, April 25" or current date in the user's locale
+- Font-size: 12px
+- Letter-spacing: 0.5px
+- Color: #C9A9B3
+- Text-align: center
+- Margin-bottom: 28px
+- This makes the note feel like a journal entry
+
+NOTED BUTTON:
+- A pill-shaped button at the bottom of the expanded card
+- Width: 100%
+- Height: 52px
+- Background: #D4537E (brand pink)
+- Border-radius: 26px (fully rounded)
+- Text: "Noted ✓" 
+  - Font-size: 15px
+  - Font-weight: 500
+  - Color: #FFFFFF
+  - Letter-spacing: 0.3px
+- The checkmark character (✓) should be slightly smaller than the text and have a 6px gap before it
+- On hover/press: slightly darker pink (#C04772) and scale 0.98 for 100ms
+- On tap: triggers the dismiss animation AND marks today's note as "read"
+
+ALTERNATIVELY — when today's note is ALREADY READ:
+- The button should change to a softer "secondary" state
+- Background: transparent
+- Border: 1px solid rgba(212, 83, 126, 0.3)
+- Text color: #C9849C
+- Text changes to: "Noted earlier today"
+- The user can still dismiss but doesn't re-mark
+
+---
+
+DISMISS BEHAVIOR:
+
+When the user taps "Noted ✓", the X button, or anywhere outside the card:
+- The expanded card scales back down to 0.95 and fades out (250ms)
+- The overlay fades out (300ms, with 50ms delay after card starts dismissing)
+- The home screen returns to focus
+- IF the dismiss came from tapping "Noted ✓" — store today's note as "read" in localStorage or equivalent (key: "daily_note_read_2026-04-25" or whatever today's date is)
+- The home screen's Daily Note card should now reflect the "read" state — see next section
+
+---
+
+HOME CARD CHANGES AFTER NOTE IS READ:
+
+When the user has tapped "Noted" on today's note, the resting Daily Note card on the home screen should subtly indicate it's been read:
+- The "Tap to read →" text changes to "Read ✓" 
+  - Same color (#C9849C)
+  - Small checkmark instead of arrow
+- The first dot in the four-dot indicator becomes slightly faded:
+  - From #D4537E to #E8BCCB
+  - This signals "today's note has been received"
+- The user can still tap to re-read — the expanded view will show the secondary "Noted earlier today" button state
+- This state resets at midnight when a new note is generated for the new day
+
+---
+
+ANIMATIONS — DETAIL:
+
+Opening:
+1. Overlay starts fading in immediately (0ms)
+2. Backdrop blur applies progressively over 300ms
+3. Expanded card starts at scale 0.95, opacity 0
+4. After 100ms delay, card animates to scale 1.0, opacity 1 over 400ms with ease-out easing
+
+Closing:
+1. Card starts shrinking and fading immediately on dismiss
+2. Card animates from scale 1.0 → 0.95, opacity 1 → 0 over 250ms
+3. After 50ms delay, overlay starts fading out over 300ms
+4. Backdrop blur reverses
+5. Total dismiss duration: ~400ms
+
+The animations should feel calm and intentional — not snappy or bouncy. This is a contemplative moment.
+
+---
+
+ACCESSIBILITY:
+
+- The expanded view should have role="dialog" and aria-modal="true"
+- The Mochi image gets aria-hidden="true" (decorative)
+- The Noted button has aria-label="Mark today's note as read and close"
+- The close X button has aria-label="Close note"
+- Tapping outside the card to dismiss should still work (don't trap focus)
+- Pressing Escape key should also dismiss the expanded view
+
+---
+
+DO NOT BUILD YET:
+
+- Do NOT build the archive/history page yet — that's a separate phase
+- Do NOT change the four-dots indicator's tap behavior beyond what's specified — for now, tapping the dots can console.log("Open archive") (we'll wire that up later)
+- Do NOT modify any other part of the home screen, top bar, weekly bar, or other sections
+- Do NOT change the message generation logic — pull the cached note for the current day
+
+---
+
+VERIFY AFTER BUILDING:
+
+1. Tapping the Daily Note card opens the expanded view smoothly
+2. The expanded view shows the SAME message that was on the resting card (not a new one)
+3. The "Noted ✓" button works and marks the note as read
+4. Tapping outside the card or the X dismisses without marking as read
+5. After tapping Noted, returning to the home card shows "Read ✓" and a faded first dot
+6. Tapping the card again shows the expanded view with "Noted earlier today" as the button state
+7. At midnight (or simulated date change), the state resets for a new note
+8. Animations feel smooth and calm, not jarring

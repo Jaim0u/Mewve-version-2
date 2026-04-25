@@ -1,0 +1,40 @@
+I'm redesigning the home screen of my fitness app. I need to restructure the top section of the home screen before adding any visual polish. Do not change any other screens or features yet — only the home screen layout.
+
+CURRENT STATE:
+- Top of home screen shows "Hi, James 🌸" greeting with date "Thursday, April 23" above it
+- Below greeting is a 7-day tracker showing D1–D7 circles
+- "Today's Focus" card is below the tracker
+- At the bottom of the page there is a "Rest is part of the work" encouragement card
+
+CHANGES I NEED:
+
+1. TOP BAR ROW — Create a single horizontal row at the top of the home screen:
+- LEFT SIDE:
+- Small uppercase date label: "THURSDAY, APR 23" (letter-spacing 0.6px, font-size 11px, color #A8A8A0, font-weight 500)
+- Below that, large greeting: "Hi, James" (font-size 26px, font-weight 500, color #1E1E1C)
+- RIGHT SIDE:
+- A circular profile avatar, 44px diameter
+- Light pink background (#FBEAF0), with a thin outer ring (0.5px border, rgba(212, 83, 126, 0.15))
+- Inside the circle, a smaller 38px inner circle (#FDF2F5) that will hold the user's profile image
+- For now, use a placeholder cat emoji or icon — user will be able to upload their own image via Settings later
+- This avatar should be tappable and route to Settings when pressed (we will change this later but for now route it to Settings)
+- The date/greeting block and the avatar should be vertically centered relative to each other
+- Padding: 1rem horizontal, with some breathing room below before the next section
+
+2. MOVE THE ENCOURAGEMENT CARD:
+- Take the "Rest is part of the work" card that is currently at the BOTTOM of the home screen
+- Move it to sit DIRECTLY BELOW the top bar row
+- It should be the first content card the user sees after the greeting
+
+3. MOVE THE WEEKLY TRACKER:
+- Take the D1–D7 tracker that currently sits below the greeting
+- Move it to sit BELOW the encouragement card (we will redesign it in a later step, but for now just change its position)
+-change it to letters of the week instead of d1-d7, make it M, T, W, T, F, S, S
+
+4. KEEP EVERYTHING ELSE AS IT IS:
+- "Today's Focus" card stays where it is relative to the tracker
+- Streak and Hydration cards unchanged
+- Your Plan section unchanged
+- Bottom navigation bar unchanged
+
+Do not change any colors, fonts, or styling yet beyond what I've specified for the top bar. This prompt is purely about reorganizing the layout. After this is done I will send a follow-up prompt to restyle the encouragement card itself.

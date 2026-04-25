@@ -1,0 +1,53 @@
+ultrathink.
+
+This update requires UI enhancements for Mewve. Do NOT redesign the brand or overall style. Keep the premium-cute aesthetic and clean layout.
+
+CHANGE 1 — “Watch Form” BUTTON:
+- On every Exercise Detail screen, enable the Watch Form button.
+- Make it open an external resource for exercise form:
+  - Preferably a YouTube tutorial link if available.
+  - If not, open a search query URL (e.g. YouTube search for “<Exercise Name> form” or Google search) so the user can pick a video.
+- Implement as an external link (`target="_blank"` or using Linking.openURL).
+- Ensure the button is clearly visible and labeled consistently.
+
+CHANGE 2 — PROFILE UPDATE SCREEN:
+- In Settings, add an **Update Profile** option/button.
+- This screen should let users edit their age, height, and weight.
+- Validation: age ≥ 0, reasonable height/weight.
+- On save, persist the new values (e.g. to local storage).
+- Ensure the app uses the updated values in calculations (for example, if BMI or calorie estimates are used).
+- Maintain a neat, user-friendly design for this form.
+
+CHANGE 3 — ADD ACHIEVEMENTS:
+- Expand the Progress tab’s Achievements section to include 15–20 new milestones.
+- Possible achievements: 
+  - “3 Workouts Completed”, “7-Day Streak”, “10 Different Exercises Logged”, “First PR”, “Profile Updated”, etc.
+- Achievements unlock automatically when conditions are met.
+- Keep the achievement UI premium and consistent (locked vs unlocked visuals, soft color scheme).
+- Do not make it feel childish—use clear, motivating labels and icons.
+
+CHANGE 4 — PROGRESS GRAPH:
+- In Progress tab, add a polished summary of user stats:
+  - A chart of “Workouts Completed Over Time” (e.g., bars by week).
+  - A card for PR/strength progress (e.g., number of PRs, or weight lifted chart).
+  - A card for body metrics (e.g., weight trend) if user data exists.
+- Use clean, rounded cards and soft colors matching Mewve’s style.
+- Keep labels minimal (e.g., axes labels small or omitted, use tooltips on hover).
+- Ensure charts are responsive and readable on mobile.
+- If user has little data, simplify or hide empty charts.
+
+OTHER NOTES:
+- Center the bottom play/start button in the home tab bar so it is visually aligned (e.g. use CSS centering).
+- All new features must fit the existing cute/calm aesthetic and remain easy to use.
+- Do not change unrelated UI elements or add clutter.
+
+ACCEPTANCE CHECKLIST:
+1. Watch Form buttons on exercises open an external video or search.
+2. Update Profile form exists and successfully updates age/height/weight.
+3. Profile changes persist and are used in calculations.
+4. Progress tab shows many new unlockable achievements (15+).
+5. Achievements unlock correctly based on user actions.
+6. Progress tab now includes a clean chart/dashboard of workouts and stats.
+7. Graphs are visually appealing and match Mewve style.
+8. Bottom play button is properly centered in the tab bar.
+9. No other parts of the app have been unintentionally changed.

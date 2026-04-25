@@ -1,0 +1,55 @@
+ultrathink.
+
+This is a final-onboarding fix update for Mewve. Only modify onboarding slides/logic. Keep the style and previous fixes intact (steps order, button logic, Mewve styling, BMI visibility).
+
+CHANGE 1 — BMI CAT FACES:
+- Replace the BMI tracker image with simple cat face icons (SVG or PNG).
+- Required states:
+  - Normal BMI → **happy cat** face
+  - Low/High BMI → **sad/concerned cat** face
+- Both icons must match the existing Mewve mascot style (soft, minimal, premium).
+- Place these images inside the BMI card (same position as the current image).
+- If actual assets are not available, create placeholder SVGs (e.g., 120×120 px, `cat_happy.svg`, `cat_sad.svg` in assets folder).
+
+CHANGE 2 — FIX WEIGHT CONVERSION:
+- On unit toggle (imperial ↔ metric), ensure **both height and weight convert** correctly.
+- Conversion formula: `kg = lb * 0.45359237`.
+- Example: 140 lb → 63.5029 kg. Display as “63.5 kg” (round to one decimal).
+- Implementation:
+  1. If toggling *to metric*: convert current lb to kg using above factor.
+  2. If toggling *to imperial*: convert current kg to lb (`lb = kg / 0.45359237`).
+  3. Update the weight field with the converted value.
+  4. Immediately recalc BMI using BMI = kg / (m²). 
+- The BMI value must remain consistent (the same person, same BMI) after unit switch.
+- Ensure no old values persist after toggling.
+- Store weight internally in kilograms for consistency; display in user-selected unit.
+
+CHANGE 3 — BMI CALCULATION:
+- Always calculate BMI in metric: `BMI = weight_kg / (height_meters)^2`.
+- Update BMI whenever height or weight input changes.
+- Display BMI with one decimal precision.
+- This should already be mostly correct; just ensure it’s triggered on every relevant change.
+
+CHANGE 4 — SLIDE 11 GRAPH & MASCOTS:
+- Update the progress chart on slide 11 (the “crush your goals” slide).
+- Use the attached inspiration for style, but redraw graph and mascots freshly.
+- Mascot faces:
+  - 3-day, 7-day, 30-day markers must all share a consistent art style (same line weight, color scheme).
+  - 30-day mascot should be fully inside the graph box (not floating outside).
+  - 3-day and 7-day mascots should look like earlier versions of the 30-day (e.g., smaller/confident vs larger/happier).
+- Graph style:
+  - Smooth the lines/curve, balance spacing.
+  - Keep the axis and “Goal” label visible.
+  - Use the same soft colour palette.
+- Update the text below the graph if needed (optional: ensure it’s still motivational and not verbatim from the image).
+
+ACCEPTANCE CRITERIA / QA TESTS:
+1. **BMI Cat Images:** On the height/weight slide, entering a normal BMI shows the happy cat; low or high BMI shows the sad cat. (Test by inputting a low BMI and high BMI scenario.)
+2. **Unit Toggle Conversion:**  
+   - Enter `140 lb, 5'7"`, note BMI. Toggle to metric; weight should become ~`63.5 kg`, height to ~`170.2 cm`, and BMI unchanged (±0.1).  
+   - Toggle back to imperial; values return to `140 lb` and original ft/in, BMI unchanged.  
+3. **BMI Calculation:** Randomly input height/weight, toggle units, and verify BMI = weight_kg/(height_m)^2 each time (1-decimal match).
+4. **Graph Redraw:** Verify the slide-11 graph uses new mascot images (they match in style) and looks cleaner. The 30-day cat should sit inside the box. The curve should be smoother and labels clear.
+5. **UI Sanity:** Ensure no broken layouts or missing elements. Check that only the specified changes took effect.
+
+Provide screenshots of the updated slides and console logs for conversion tests to confirm success.

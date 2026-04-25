@@ -1,0 +1,201 @@
+Update the existing CatFit app and rename the app to **Mewve**.
+
+Important:
+Keep the current premium cute aesthetic, soft feminine palette, calm layout, cat mascot style, and the overall UI quality that already works well.
+Do NOT redesign the whole app.
+Do NOT change anything I did not explicitly ask to change.
+This is a focused product and UX refinement update.
+
+MAIN GOALS
+1. Huge Home page makeover
+2. Better weekly program structure
+3. Stronger focus on the main app functions
+4. More useful settings for changing program preferences
+5. Better reminder settings
+6. More detailed exercise tips/explanations
+7. Remove unnecessary filler UI
+8. Rename app to Mewve
+
+APP NAME
+Change the app name everywhere appropriate from CatFit to **Mewve**.
+
+HOME PAGE MAKEOVER
+I want the Home page to feel much more premium, useful, and central to the app experience.
+
+Use the first attached inspiration image as inspiration for some of the Home page components and hierarchy, especially the polished premium feel.
+I like that it shows the **date at the top**.
+Please include the date near the top of the Home page in a clean elegant way.
+
+The Home page should focus on the actual core use of the app:
+- what program the user is on
+- what today is
+- whether today is a workout day or rest day
+- what the user should do next
+- how to quickly start the session
+- where to view weekly progress
+
+HOME PAGE SHOULD INCLUDE
+- current date at the top
+- greeting with user name if available
+- program summary
+- current goal / focus summary
+- weekly plan overview
+- a clear “Today” card
+- if today is a workout day, show the assigned workout for that day
+- if today is a rest day, show that it is a rest / recovery day in a premium motivating way
+- quick start button for today’s workout if relevant
+- weekly progress shortcut
+- subtle streak / consistency indicator
+- supportive cat mascot presence
+- premium clean layout with strong hierarchy and breathing room
+
+WEEKLY PROGRAM LOGIC
+I want the app to use a weekly recurring program based on the user’s onboarding preferences until they change those preferences.
+
+This means:
+- if the user chose 2 days/week, generate a recurring 2-day weekly program
+- if the user chose 3 days/week, generate a recurring 3-day weekly program
+- if the user chose 4 days/week, generate a recurring 4-day weekly program
+
+Important:
+I do NOT need the app to know the exact real-life schedule of each individual user in a complex way.
+Keep it simple and clean.
+
+Use a simple weekly structure approach such as:
+- assign training days across the week in a sensible evenly spaced way
+- treat non-training days as rest/recovery days
+- continue the weekly program pattern until the user changes preferences
+
+Examples:
+- 2 day plan = 2 workout days + rest days
+- 3 day plan = 3 workout days + rest days
+- 4 day plan = 4 workout days + rest days
+
+The Home page should clearly reflect that weekly structure.
+
+WEEKLY PROGRAM DISPLAY
+Show a weekly overview on Home in a premium simple format.
+For example:
+- day-by-day weekly strip or card
+- which days are workout days
+- which days are rest days
+- highlight today
+- clearly show the current workout if today is active
+
+SETTINGS UPDATE
+Add a better settings option where the user can update their program without redoing everything awkwardly.
+
+I want a settings area for something like:
+- Change Program Preferences
+or
+- Update Program Focus
+or similar premium wording
+
+This section should let the user adjust relevant onboarding/program inputs such as:
+- main goal
+- muscle focus
+- workout frequency
+- workout style
+- cardio preference
+- workout duration
+
+Make the wording feel elegant and premium, not clunky.
+
+NOTIFICATION SETTINGS
+Add cleaner settings options for:
+- workout reminders
+- rest day notifications
+
+Use the second attached image as inspiration for this kind of settings functionality, but keep it in Mewve style.
+The wording should feel premium, clean, and encouraging.
+
+EXERCISE DETAIL PAGE
+The current exercise page already has a good UI structure when tapping into an exercise.
+Keep that overall good structure.
+
+But I want the beginner tip and other explanations to be more detailed, more useful, and more like the third attached image in terms of richness of explanation.
+
+Without cluttering the page too much, improve the detail level for things like:
+- beginner tip
+- coaching cue
+- common mistake
+- substitute exercise guidance if relevant
+
+Make the written guidance feel:
+- beginner-friendly
+- practical
+- reassuring
+- more detailed than now
+- still easy to scan
+
+REMOVE UNNECESSARY FILLER UI
+Use the fourth attached image as reference for what I want removed.
+
+I want to get rid of unnecessary quote-style filler such as:
+- “foundation for leg strength”
+and similar unnecessary quote boxes or decorative text blocks
+
+Remove that type of unnecessary quote/filler box everywhere on the exercise pages and anywhere else in the UI if similar filler exists.
+
+Important:
+Do not remove useful instructional content.
+Only remove unnecessary decorative or redundant filler content that weakens the premium feel.
+
+DESIGN DIRECTION
+Keep the app feeling:
+- premium
+- cute
+- aesthetic
+- calm
+- organized
+- simple
+- polished
+
+Do not make it:
+- cluttered
+- overly wordy everywhere
+- too playful
+- too technical
+- visually messy
+
+WHAT TO KEEP
+Keep:
+- the overall Mewve/CatFit aesthetic direction
+- the cat mascot style
+- the existing good UI foundations
+- the strong exercise interaction flow
+- anything I did not explicitly ask to change
+
+WHAT TO CHANGE
+Change only:
+- app name to Mewve
+- Home page structure and hierarchy
+- weekly program logic and display
+- settings/program preference editing
+- reminder settings
+- more detailed exercise guidance
+- removal of unnecessary quote/filler boxes
+
+QUALITY BAR
+The final result should feel like:
+- a premium cute fitness app
+- clear and focused on the app’s main functions
+- more useful on the Home page
+- more realistic as an ongoing weekly program
+- better for retention because users know what to do today and this week
+
+ACCEPTANCE CRITERIA
+Please only finish when all of these are true:
+- the app name is Mewve
+- the Home page is significantly improved and feels premium
+- the date is shown at the top of Home
+- the user can understand their weekly program at a glance
+- 2/3/4-day users get a recurring weekly structure
+- today clearly shows workout day or rest day
+- settings includes a clean way to change program preferences
+- settings includes workout reminders and rest day notifications
+- exercise explanations are more detailed and useful
+- unnecessary quote/filler boxes are removed
+- nothing else that I did not mention has been unnecessarily changed
+
+Please implement this directly in the existing app without redesigning unrelated parts.

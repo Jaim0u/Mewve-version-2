@@ -1,0 +1,121 @@
+I want you to redesign and significantly upgrade the water tracker feature in my app Mewve.
+
+Mewve is a cute but premium fitness app for beginner women. The app should feel elegant, soft, motivating, and polished. The water tracker should not feel like a generic utility widget. It should feel like a premium wellness feature that is satisfying to use every day.
+
+Design and implement a premium water tracker experience with the following goals:
+
+GOAL
+Create a hydration feature that feels:
+- beautiful and premium
+- extremely easy to use
+- motivating without being annoying
+- personalized
+- rewarding and habit-forming
+- consistent with a feminine, cute, premium brand
+
+TARGET USER
+The user is a beginner woman who wants to feel healthier and more put together. She may be new to fitness and wellness habits. She likes cute visuals and emotional encouragement, but the app should still feel refined and premium, not childish or cluttered.
+
+CORE PRODUCT PRINCIPLES
+- one-tap logging should be the default
+- hydration progress should be visually satisfying
+- reminders should feel supportive, not pushy
+- the experience should feel calm, polished, and intentional
+- the feature should encourage consistency over perfection
+- the UI should feel premium and mobile-first
+
+FEATURE REQUIREMENTS
+
+1. DAILY HYDRATION DASHBOARD
+Create a main hydration card or screen that includes:
+- current daily intake
+- target intake
+- progress visualization
+- percentage complete
+- remaining amount to hit target
+- a premium-feeling visual representation of hydration progress
+- clear but elegant layout hierarchy
+
+2. QUICK LOGGING
+Make water logging extremely frictionless.
+Include:
+- one-tap quick add buttons such as 250 mL, 500 mL, 750 mL
+- ability to customize common amounts
+- manual entry option
+- undo last entry
+- edit or delete previous entries
+- clear timestamps for logged drinks
+
+3. PERSONALIZATION
+Hydration target should be able to be:
+- set manually by the user
+- optionally recommended based on profile inputs such as weight, activity level, and workout days
+- adjusted slightly on workout days or hotter days if appropriate
+Do not make this feel overly medical or overly technical.
+
+4. PREMIUM INSIGHTS
+Add useful but simple insights such as:
+- hydration streak
+- average daily intake
+- most common time user drinks water
+- whether today is ahead or behind usual pace
+- gentle “best time to drink next” suggestion if useful
+
+5. REMINDERS
+Design a premium reminder system:
+- optional reminders
+- intelligent spacing
+- avoid spammy behavior
+- different tone depending on whether user is close to goal or far behind
+- supportive and cute copy, but still refined
+- allow quiet hours and reminder preferences
+
+6. PREMIUM UX DETAILS
+Include thoughtful premium touches such as:
+- smooth micro-animations when logging water
+- satisfying progress fill transitions
+- subtle celebration when goal is reached
+- polished empty states
+- graceful handling of over-goal completion
+- aesthetically pleasing typography and spacing
+- refined icons and visual hierarchy
+
+7. BRAND FEEL
+The tone should match Mewve:
+- feminine
+- soft
+- premium
+- cute in a tasteful way
+- emotionally encouraging
+Do not make it feel childish, cartoonish, or overly gimmicky.
+
+8. DATA / LOGIC
+Please design the state shape or data model needed for:
+- daily water goal
+- intake entries
+- reminders
+- streaks
+- user preferences
+- analytics summaries
+Also account for:
+- timezone-aware daily reset
+- app refresh persistence
+- editing past entries
+- offline-safe local persistence if needed
+
+9. OUTPUT I WANT
+Please provide:
+- the ideal product/UX concept for this feature
+- recommended screen structure
+- component breakdown
+- interaction details
+- copy examples
+- data model
+- implementation plan
+- any code needed to build the upgraded feature
+- suggestions for what should be free vs premium
+
+IMPORTANT
+Avoid making this feature feel generic, clinical, or template-like.
+I want it to feel like something users would associate with a premium wellness app.
+Make strong product decisions rather than giving vague options.

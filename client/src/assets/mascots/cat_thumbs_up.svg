@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- Base face -->
+  <path d="M60 110C87.6142 110 110 87.6142 110 60C110 32.3858 87.6142 10 60 10C32.3858 10 10 32.3858 10 60C10 87.6142 32.3858 110 60 110Z" fill="#FDF2F8"/>
+  <!-- Ears -->
+  <path d="M25 35L15 15L45 25C37.5 28 30 31 25 35Z" fill="#FDF2F8" stroke="#F9A8D4" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M95 35L105 15L75 25C82.5 28 90 31 95 35Z" fill="#FDF2F8" stroke="#F9A8D4" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M25 35L15 15L45 25" fill="#FBCFE8"/>
+  <path d="M95 35L105 15L75 25" fill="#FBCFE8"/>
+  <!-- Outline -->
+  <circle cx="60" cy="60" r="50" stroke="#F9A8D4" stroke-width="3"/>
+  <!-- Cheeks -->
+  <ellipse cx="35" cy="65" rx="8" ry="5" fill="#FCE7F3"/>
+  <ellipse cx="85" cy="65" rx="8" ry="5" fill="#FCE7F3"/>
+  <!-- Eyes -->
+  <circle cx="42" cy="55" r="5" fill="#475569"/>
+  <circle cx="78" cy="55" r="5" fill="#475569"/>
+  <!-- Nose/Mouth -->
+  <path d="M57 68L60 71L63 68" stroke="#475569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M52 75Q60 82 68 75" stroke="#475569" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <!-- Thumbs up arm right -->
+  <path d="M90 85 C100 85, 110 75, 110 65" stroke="#F9A8D4" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <!-- Hand / thumb -->
+  <circle cx="110" cy="65" r="6" fill="#FDF2F8" stroke="#F9A8D4" stroke-width="2"/>
+  <path d="M108 61 L108 55" stroke="#F9A8D4" stroke-width="4" stroke-linecap="round"/>
+</svg>

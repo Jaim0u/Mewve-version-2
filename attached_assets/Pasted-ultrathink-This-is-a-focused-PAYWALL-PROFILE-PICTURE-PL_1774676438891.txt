@@ -1,0 +1,259 @@
+ultrathink.
+
+This is a focused PAYWALL + PROFILE PICTURE + PLAN PREVIEW refinement update for Mewve.
+
+Important:
+- Do NOT redesign the whole app
+- Keep the current Mewve premium-cute aesthetic, soft pink / cream / light neutral palette, clean spacing, and feminine polished feel
+- Only change the final onboarding/paywall slide and the related profile picture handling connected to onboarding + settings
+- Do not change unrelated screens or logic unless it is required to support these exact updates
+
+MAIN GOALS
+1. Replace the pink stars circle on the final paywall slide with the user’s actual profile picture
+2. If no profile picture was chosen, show a default cat mascot with thumbs up in the same exact aesthetic as the first onboarding cat mascot
+3. Let the user choose a profile picture during onboarding
+4. Let the user change the profile picture later in Settings with a small edit button
+5. Fix the paywall plan preview so it exactly matches the real weekly plan shown after onboarding
+6. Make the paywall design feel premium and consistent with the Mewve aesthetic
+7. Fix the pricing badge / “Best Value - Save 57%” visibility issue
+8. Add “Secured with Apple Store” or equivalent Apple/App Store secure messaging in a clean premium way
+
+--------------------------------------------------
+CHANGE 1 — PROFILE PICTURE ON FINAL PAYWALL SLIDE
+--------------------------------------------------
+
+On the final paywall slide, replace the current pink stars design inside the main circle with the user’s selected profile picture.
+
+Required behaviour:
+- If the user selected a profile picture during onboarding:
+  - show that profile picture inside the circular area on the last paywall slide
+- If the user did NOT select a profile picture:
+  - show a default cat mascot with thumbs up
+  - this cat must match the SAME aesthetic and mascot family as the cat on the first onboarding slide
+  - do not use a random cat or a different style
+  - keep it soft, premium, cute, minimal, and visually consistent
+
+Also:
+- show the user’s name near the profile picture area in a clean premium way if it fits the layout
+- keep the circle/profile presentation elegant and polished
+
+--------------------------------------------------
+CHANGE 2 — PROFILE PICTURE SELECTION DURING ONBOARDING
+--------------------------------------------------
+
+At the beginning of onboarding, along with the name input area, add the option for the user to choose a profile picture.
+
+Required options:
+- Take Photo
+- Photo Library
+
+Required behaviour:
+- user can skip this if they want
+- if they choose a photo, save it to user profile state/storage
+- that image should be used on the final paywall slide and later in the app profile/settings
+- if they skip it, default to the cat thumbs-up image on the paywall and profile areas where appropriate
+
+Important:
+- keep this flow elegant and optional
+- do not make onboarding feel cluttered
+- the profile image chooser should feel premium and simple
+
+--------------------------------------------------
+CHANGE 3 — EDIT PROFILE PICTURE IN SETTINGS POST-ONBOARDING
+--------------------------------------------------
+
+After onboarding, in Settings / Account Settings / Profile area, the user must be able to change their profile picture.
+
+Required:
+- show the current profile picture (or initials/default if none exists yet)
+- add a small edit pencil button overlaid near the picture
+- tapping the edit button should open options like:
+  - Take Photo
+  - Photo Library
+
+Use the attached inspiration images as guidance for the interaction style, but keep it in Mewve’s aesthetic.
+Do not copy exactly.
+Make it feel premium, minimal, and clean.
+
+Required behaviour:
+- changing the profile picture in Settings updates the image everywhere relevant:
+  - profile/settings
+  - paywall/final onboarding summary if applicable
+  - any other profile display areas if they exist
+- if no image exists, the default cat thumbs-up can be shown until user selects a real image
+
+--------------------------------------------------
+CHANGE 4 — PLAN PREVIEW ON FINAL SLIDE MUST MATCH REAL WEEKLY PLAN
+--------------------------------------------------
+
+This is very important.
+
+The plan preview on the final onboarding/paywall slide is currently incorrect.
+It does not label day 1, day 2, day 3, etc correctly and does not feel identical to the actual weekly plan the user gets after onboarding.
+
+Required fix:
+- the plan preview on the final slide must use the SAME underlying data as the actual post-onboarding weekly plan/homepage plan
+- it must show the correct schedule and correct days
+- it must display the actual workouts the user would really get if they continue
+
+This means:
+- if the user’s program is 3 days/week, the preview should show the correct 3 workout days and rest days in the same weekly structure
+- if the user’s program is 2 days/week, same thing
+- if 4 or 5+ day logic exists, it must preview the true generated schedule too
+
+Required behaviour:
+- the last slide plan preview should be identical in logic to the weekly plan shown on the homepage after onboarding
+- use the real workout names / focus / day structure
+- show the right day order
+- do not use fake placeholder day labels
+- do not use generic dummy text
+
+Plan preview should feel like:
+- an elegant premium summary card
+- a preview of the real plan the user is about to unlock
+- truthful and consistent with the actual generated plan
+
+Important:
+If the homepage weekly plan says Monday = Lower Body, Wednesday = Upper Body, Friday = Glutes + Core, then the paywall preview must reflect that actual schedule structure.
+
+--------------------------------------------------
+CHANGE 5 — PAYWALL VISUAL REDESIGN TO MATCH AESTHETIC
+--------------------------------------------------
+
+The current paywall does not match the Mewve aesthetic closely enough.
+It should feel much more premium and aligned with the light, cream, pink, soft feminine design language.
+
+Required design direction:
+- remove black and yellow visual styling from the paywall
+- use light, pink, cream, soft blush, and warm neutral tones
+- use elegant premium typography
+- clean rounded cards
+- soft premium spacing
+- feminine but polished, not childish
+
+Paywall should feel:
+- premium
+- trustworthy
+- modern
+- light
+- clean
+- soft and aspirational
+
+Do NOT make it:
+- dark
+- harsh
+- loud
+- salesy in an ugly way
+- inconsistent with the rest of the onboarding
+
+--------------------------------------------------
+CHANGE 6 — “BEST VALUE / SAVE 57%” BADGE FIX
+--------------------------------------------------
+
+The “Best Value - Save 57%” feature/badge is slightly covered and not displayed cleanly.
+
+Required fix:
+- make sure the badge is fully visible
+- no clipping, no overlap
+- place it cleanly above or on the yearly pricing option in a premium way
+- make the styling match the soft pink / cream Mewve palette
+- keep it legible and elegant
+
+Possible wording direction:
+- Best Value
+- Save 57%
+- Introductory Price
+- Annual Plan Savings
+
+But keep it premium, not aggressive.
+
+--------------------------------------------------
+CHANGE 7 — ADD SECURED WITH APPLE STORE / APP STORE MESSAGE
+--------------------------------------------------
+
+Add a small premium trust/safety message near the paywall pricing area.
+
+Examples of acceptable direction:
+- Secured with Apple Store
+- Secure checkout with Apple
+- Protected via App Store billing
+
+Choose wording that is clean, premium, and trustworthy.
+
+Requirements:
+- it should not dominate the layout
+- it should feel subtle and reassuring
+- it should visually fit near payment options or under the CTA
+- use small iconography if appropriate
+- keep it elegant, not cluttered
+
+--------------------------------------------------
+CHANGE 8 — CTA / PRICING SECTION POLISH
+--------------------------------------------------
+
+Make the pricing cards and CTA feel more premium and consistent.
+
+Required:
+- the monthly and yearly options should feel visually polished
+- yearly option should clearly feel like the premium recommended choice
+- but everything should still fit the soft pink / cream aesthetic
+- spacing, labels, and typography should feel balanced
+- no harsh contrasting colors that break the app’s design language
+
+Recommended contents:
+- Monthly plan
+- Yearly plan
+- introductory pricing label if appropriate
+- savings label for yearly
+- final CTA button that feels premium and conversion-friendly
+
+Keep the CTA aligned with brand voice:
+- motivating
+- elegant
+- reassuring
+- premium
+
+--------------------------------------------------
+WHAT TO KEEP
+--------------------------------------------------
+
+Keep:
+- the current Mewve onboarding flow
+- the premium cute visual identity
+- the clean structure of the paywall if parts of it already work
+- any logic that already correctly generates the user’s actual plan
+
+Do NOT:
+- redesign unrelated onboarding slides
+- change unrelated program logic
+- make the paywall cluttered
+- add unnecessary extra widgets
+- use black/yellow styling that clashes with Mewve
+
+--------------------------------------------------
+ACCEPTANCE CRITERIA
+--------------------------------------------------
+
+Do not finish until all of these are true:
+
+1. The final paywall slide shows the user’s actual selected profile photo if one was chosen
+2. If no profile picture was chosen, the final paywall slide shows a default thumbs-up cat mascot in the same aesthetic as the first onboarding mascot
+3. At the beginning of onboarding, the user can optionally select a profile picture from:
+   - Take Photo
+   - Photo Library
+4. In Settings / Account Settings / Profile, the user can change their profile picture after onboarding
+5. There is a small edit pencil button on or near the profile picture in settings
+6. Changing the profile picture updates it properly in relevant parts of the app
+7. The paywall plan preview uses the real generated weekly plan data
+8. The paywall plan preview shows the correct workout days / schedule / actual workouts
+9. The day labels and order are correct
+10. The paywall now matches the light pink / cream / premium Mewve aesthetic
+11. Black and yellow styling is removed from the paywall
+12. The “Best Value - Save 57%” badge is fully visible and not clipped
+13. A secure Apple/App Store payment message is added in a premium subtle way
+14. Nothing unrelated was unnecessarily redesigned or changed
+
+Final instruction:
+This is a very important polish update for the final onboarding/paywall experience.
+Be thoughtful, premium, visually consistent, and conservative.
+Make the final slide feel like a polished high-converting premium part of the Mewve experience.

@@ -1,0 +1,257 @@
+ultrathink.
+
+You are updating the existing Mewve app (premium cute aesthetic; do NOT redesign the brand).
+This update must focus EXTENSIVELY on Mewve’s core purpose: generating highly customised fitness programs.
+
+NON-NEGOTIABLES
+- Keep the existing Mewve UI style: premium-cute, calm, feminine palette, clean spacing, same cat mascot vibe.
+- Do NOT change parts of the app I did not explicitly request.
+- Improve the program engine, exercise library, weekly program interaction, onboarding plan preview, and premium paywall.
+
+PRIMARY OUTCOME
+Mewve must create a professional-trainer-quality program that is clearly tailored to ALL onboarding inputs:
+- age group
+- main goal + other goals
+- body type
+- height + weight
+- experience level
+- favourite muscle focus
+- days per week (2 / 3 / 4 / 5+)
+- preferred workout length (30 / 45 / 60 mins)
+- preferred style (machines / dumbbells / mixed / simple beginner)
+- cardio preference (treadmill / bike / stair machine / elliptical / no preference)
+
+Every one of these fields MUST influence the generated plan.
+The plan must not feel generic.
+
+ARCHITECTURE REQUIREMENT (VERY IMPORTANT)
+Implement a “Rules-first generator + AI refinement” approach:
+1) Deterministic generator builds a valid plan using templates, constraints, and progression rules.
+2) AI layer (optional / premium) refines:
+   - exercise selection within allowed pool
+   - personalised explanations
+   - small weekly variations
+   - mesocycle changes every 2–3 weeks
+3) Enforce strict validation: AI must output JSON matching a Zod schema.
+4) If AI fails or outputs invalid data, automatically fall back to deterministic plan.
+
+DATA MODELS (PERSIST LOCALLY)
+Persist to local storage:
+- onboardingAnswers
+- programPreferences
+- programState (currentWeekStartDate, currentMesocycleIndex, weekInMesocycle)
+- generatedWeeks cache (so users can view workouts ahead for the week)
+- workout completion + logs (sets/reps/weight)
+- reminders settings
+- premium/subscription state
+
+EXERCISE LIBRARY EXPANSION (CRITICAL)
+Add at least 40–50 NEW exercises (beyond what exists now).
+Total library should be large enough to support many combinations (target 70–100 total).
+
+Each exercise must include:
+- id
+- name
+- primary muscles + secondary muscles
+- movement pattern (squat / hinge / lunge / push / pull / carry / core anti-rotation etc.)
+- category (glutes/legs/upper/core/cardio/mobility)
+- equipment (machine / dumbbell / cable / barbell / bodyweight / cardio machine)
+- suitableFor (beginner / some experience)
+- impact level (low / moderate)
+- sets + reps default ranges
+- rest guidance
+- coaching cues (more detailed)
+- common mistakes (more detailed)
+- substitutions (2+ if possible; must exist in library)
+- optional demo link
+
+Seed list of NEW exercises to add (you can add more, but include these):
+GLUTES / LEGS (new additions)
+- barbell back squat (if not already)
+- smith machine squat
+- hack squat machine
+- smith machine hip thrust
+- single-leg hip thrust
+- barbell RDL
+- dumbbell RDL
+- cable pull-through
+- good morning (light / experienced only)
+- kettlebell deadlift
+- trap bar deadlift (experienced option)
+- sumo deadlift (experienced option)
+- front squat (experienced option)
+- box squat (beginner-friendly)
+- step-downs
+- curtsy lunge
+- reverse lunge
+- lateral lunge
+- smith machine lunge
+- glute bridge march
+- frog pumps
+- cable hip abduction
+- standing cable kickback
+- back extension (glute bias cue)
+- seated calf raise
+- standing calf raise
+- tibialis raises
+- wall sit
+
+UPPER BODY (new additions)
+- incline dumbbell press
+- dumbbell bench press
+- machine shoulder press
+- cable lateral raise
+- dumbbell lateral raise
+- rear delt fly (machine or DB)
+- incline push-up
+- assisted dip machine
+- cable row (different grips)
+- one-arm dumbbell row
+- straight-arm pulldown
+- assisted chin-up machine
+- hammer curl
+- incline dumbbell curl
+- cable biceps curl
+- overhead triceps extension (DB or cable)
+- skull crushers (experienced option)
+- cable triceps extension (different attachments)
+- cable chest fly
+- machine pec deck (if not already)
+
+CORE / CONDITIONING (new additions)
+- hollow hold (beginner regression)
+- plank shoulder taps
+- side plank reach-through
+- stir-the-pot (ball) optional
+- cable woodchop
+- cable lift
+- farmer carry
+- suitcase carry
+- incline treadmill intervals (beginner)
+- bike intervals (beginner)
+- stair machine intervals (beginner)
+- rowing steady state (optional)
+- sled push / sled drag (optional if you want gym-feature)
+- battle ropes (optional)
+
+MOBILITY / WARM-UP (new additions)
+- dynamic hip flexor stretch
+- thoracic rotations
+- ankle mobility rocks
+- banded glute activation (lateral walk)
+- glute activation: clamshells
+- scapular wall slides
+
+PROGRAM GENERATOR (DETERMINISTIC CORE)
+The plan must be built like a professional trainer would:
+- clear weekly structure based on days/week (2,3,4,5+)
+- each workout includes sections:
+  1) Warm-up (5–10 mins: cardio + mobility + activation matched to the day)
+  2) Main lifts (multi-joint first)
+  3) Accessories
+  4) Core finisher (goal-appropriate)
+  5) Cardio (if goal requires or user prefers)
+  6) Cooldown note (short)
+
+Split rules:
+- 2 days/week:
+  - if “full body” preference: Day A = Upper + Core emphasis; Day B = Legs + Glutes emphasis (still full-body touch)
+  - if glutes focus: both days include glute main lift; one day more hinge/hip thrust, other more squat/lunge
+- 3 days/week:
+  - Full Body A / Full Body B / Full Body C with rotating emphasis OR Upper / Lower / Full Body depending on focus
+- 4 days/week:
+  - Upper / Lower / Upper / Lower OR Glutes+Legs / Upper / Glutes+Legs / Full Body depending on focus
+- 5+ days/week (BEGINNER-FRIENDLY):
+  - 3–4 strength days + 1–2 lighter days (low-impact cardio + mobility + core)
+  - avoid excessive heavy lifting every day; balance fatigue
+
+Goal rules:
+- Lose weight:
+  - include structured cardio volume (finishers or dedicated days) using the user’s cardio preference
+  - keep resistance training to preserve muscle; do not make the whole plan random HIIT circuits
+- Gain muscle:
+  - resistance training priority, progressive overload logic, cardio optional / light
+- Feel healthier:
+  - balanced strength + moderate cardio, sustainable
+- Glutes focus:
+  - hip thrust / hinge pattern appears weekly; glute accessories included; avoid repeating exact same workout every session
+- Machines preference:
+  - prioritise machine + cable exercises, simpler setup
+- Dumbbells preference:
+  - prioritise DB variations; keep it beginner-friendly
+- Simple beginner:
+  - reduce exercise count, reduce technical complexity; more machines; clear instructions
+
+SESSION LENGTH ADAPTATION
+Fit the workout into 30/45/60 mins by adjusting:
+- number of accessories
+- set count
+- cardio finisher duration
+Keep warm-up non-negotiable but scaled.
+
+PROGRESSION + VARIATION (KEY DIFFERENTIATOR)
+Implement “trainer-style phases”:
+- Workouts should stay similar for 2–3 weeks (skill learning + progression).
+- Each week within the phase includes small planned changes: +1 set on one main lift, slightly different rep range, or small accessory swap.
+- At the start of a new phase (every ~3 weeks), rotate 30–50% of exercises while keeping movement patterns and goal focus consistent.
+- Avoid training monotony but also avoid random changes every session.
+
+WEEKLY PROGRAM UI (CRITICAL)
+On the Home page weekly program bar:
+- user can tap each day to preview that day’s workout (not just today)
+- show workout vs rest day
+- highlight today
+- allow viewing the current week clearly
+Optionally allow week navigation (next/previous week) if stored in cache; if not, at least show full current week.
+
+AUTO-GENERATION OF NEW WEEKS
+When a new week starts (based on device locale date):
+- generate the next week plan automatically
+- apply phase logic (week 1/2/3 then rotate)
+- persist it so user can tap days and preview workouts
+
+AI PROGRAM CREATION (PREMIUM FEATURE)
+Add an AI component that can create / refine the plan.
+Requirements:
+- AI must output JSON only, matching a strict schema.
+- AI must choose exercises ONLY from the existing exercise library IDs.
+- Validate with Zod; fallback to deterministic generator on failure.
+- AI should also generate:
+  - personalised “why this plan fits you” explanations
+  - richer beginner guidance text per exercise (still concise)
+Do NOT provide medical advice.
+
+ONBOARDING: PLAN PREVIEW BEFORE PAYWALL
+During onboarding, before premium paywall:
+- Show a “Plan Preview” box/card like the inspiration:
+  - Week 1 overview (days and workouts)
+  - optionally Week 2/Week 3 phase preview
+- Keep it premium and aesthetic but can be text-only (no photos required).
+- Show workout names + sections + 3–6 example exercises per workout in preview.
+
+PREMIUM PAYWALL (PROFESSIONAL)
+After plan preview, show paywall:
+- headline (similar spirit as inspiration, but original text)
+- premium features list (AI tailored program, weekly variations, full library, reminders, tracking)
+- pricing:
+  - Monthly: $8.99 / month (Introductory price)
+  - Yearly: $45.99 / year (Introductory price)
+  - display “save X%” compared with 12 months monthly
+  - show “equivalent $/mo” for yearly
+- highlight yearly as best value
+- include Terms + Privacy links
+- keep design clean and premium in Mewve style
+
+QUALITY PASS (NON-NEGOTIABLE)
+Only finish when all are true:
+- Programs clearly reflect ALL onboarding answers (age, goals, body inputs, experience, frequency, duration, preferences)
+- Weekly plan is tappable day-by-day to preview workouts
+- Plan changes slightly week-to-week and rotates more meaningfully every 2–3 weeks
+- Exercise library has 40–50+ new additions and supports many combinations
+- Workouts have warm-up + structured sections + sensible exercise order
+- App still feels premium-cute and not cluttered
+- No random filler content; everything shown has purpose
+- No hallucinated exercises from AI; must be library IDs only
+
+Do NOT redesign unrelated UI.
+Do NOT remove features I did not ask to remove.

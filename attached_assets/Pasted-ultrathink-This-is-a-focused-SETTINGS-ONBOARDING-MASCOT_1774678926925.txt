@@ -1,0 +1,235 @@
+ultrathink.
+
+This is a focused SETTINGS + ONBOARDING MASCOT REVERT update for Mewve.
+
+Important:
+- Do NOT redesign the whole app
+- Keep the premium cute Mewve aesthetic, soft pink/cream palette, and calm polished feel
+- Only change the specific things listed below
+- Be conservative and preserve everything else that already works well
+
+MAIN GOALS
+1. Fix the profile/settings box and profile edit flow
+2. Only allow profile picture editing after user taps “Update Profile”
+3. Show age GROUP in settings after save, not the exact age
+4. Add proper height/weight unit options inside Update Profile
+5. Fix BMI logic inside Update Profile, especially metric conversion
+6. Revert the onboarding profile picture feature
+7. Restore the original cat mascot on the first onboarding slide
+8. Use that same mascot on the last slide, ideally with a thumbs-up variation in the same exact art style
+
+--------------------------------------------------
+CHANGE 1 — SETTINGS PROFILE BOX / EDIT FLOW
+--------------------------------------------------
+
+The profile area in Settings feels dodgy and needs cleanup.
+
+Required:
+- clean up the profile box layout so it feels stable, premium, and polished
+- do not show the camera/edit icon by default
+- the camera/edit icon should ONLY appear after the user taps “Update Profile”
+- before tapping “Update Profile”, the profile picture area should look clean and static
+- after tapping “Update Profile”, then editing controls can appear
+
+Desired flow:
+1. User enters Settings
+2. Sees profile summary in a clean static state
+3. Taps “Update Profile”
+4. Edit mode opens
+5. In edit mode, the small camera/edit control appears for the profile image
+6. User can then update relevant profile fields and save
+
+Do NOT keep the settings screen looking like it is always in edit mode.
+
+--------------------------------------------------
+CHANGE 2 — AGE SHOULD DISPLAY AS AGE GROUP AFTER SAVE
+--------------------------------------------------
+
+Right now, in settings/update profile, the user should still be able to edit their exact age as a number.
+
+However:
+- once the profile is saved
+- the displayed summary should show the AGE GROUP / AGE RANGE
+- not the exact age number
+
+This should match the same age-group logic used in onboarding.
+
+Example:
+- if the exact age entered maps to “Under 18”
+- show “Under 18” in the saved/profile summary state
+- not the raw age number
+
+Important:
+- in edit mode, keep exact age editable as a number
+- in saved/display mode, show the mapped age group label
+- use the same exact age group definitions as the onboarding slide
+- this is important because the AI program generator should continue reading the age-group category for personalization
+
+Required logic:
+- exact age input exists in edit mode
+- age group is derived from it using onboarding rules
+- saved profile summary displays age group, not exact age
+
+--------------------------------------------------
+CHANGE 3 — HEIGHT / WEIGHT UNIT OPTIONS INSIDE UPDATE PROFILE
+--------------------------------------------------
+
+Inside Update Profile, height and weight need their own unit controls.
+
+Required:
+- Height must support:
+  - cm
+  - ft/in
+- Weight must support:
+  - kg
+  - lb
+
+Important:
+- this is part of Update Profile
+- this should be separate from the broader program-preferences weight-unit feature
+- do not rely only on program preferences for profile measurement editing
+
+Required UX:
+- user can switch height units inside Update Profile
+- user can switch weight units inside Update Profile
+- when switching units, values must convert correctly
+- the edit experience should feel premium, simple, and clear
+
+--------------------------------------------------
+CHANGE 4 — FIX BMI IN UPDATE PROFILE
+--------------------------------------------------
+
+The same BMI issue exists inside Update Profile.
+
+Problem:
+- BMI seems okay in imperial
+- but when switching weight to kg / metric, it becomes inaccurate
+- likely because weight conversion is not being handled correctly before BMI calculation
+
+Required:
+- fix BMI in the Update Profile section too
+- BMI must remain correct regardless of unit system
+- when toggling between imperial and metric:
+  - height converts correctly
+  - weight converts correctly
+  - BMI remains the same for the same real body measurements
+
+Implementation requirements:
+- use one correct source-of-truth internally if needed
+- correctly convert:
+  - lb ↔ kg
+  - ft/in ↔ cm or meters
+- calculate BMI using metric internally:
+  - BMI = kg / (meters^2)
+- after switching units:
+  - displayed values must change
+  - BMI must stay consistent for the same person
+
+Example test:
+- if user has 140 lb and switches to metric
+- show the correct kg equivalent
+- BMI should not change because it is the same body data, only another unit display
+
+--------------------------------------------------
+CHANGE 5 — REMOVE PROFILE PICTURE CHOICE FROM BEGINNING OF ONBOARDING
+--------------------------------------------------
+
+I want to revert the feature where users choose a profile picture at the beginning of onboarding.
+
+Required:
+- remove the onboarding profile-picture selection feature
+- no “take photo / photo library” at the beginning of onboarding
+- restore the original onboarding design flow before that feature was added
+
+Important:
+- this is a revert
+- do not leave awkward gaps in the layout
+- do not break the first onboarding slide
+- keep the rest of onboarding functioning correctly
+
+--------------------------------------------------
+CHANGE 6 — RESTORE THE ORIGINAL CAT MASCOT ON THE FIRST ONBOARDING SLIDE
+--------------------------------------------------
+
+I want the same cat mascot that was removed and replaced back on the first onboarding slide.
+
+This is very important:
+- use the attached cat image as the visual source of truth
+- if you can reuse/paste that exact design, do that
+- if you must redraw it, it needs to match extremely closely
+
+Requirements:
+- restore that original cat mascot on the first onboarding slide
+- do not replace it with a different cat style
+- keep the art soft, tiny, cute, minimal, and premium
+- preserve the same general proportions, line style, and expression
+
+The attached cat image is the correct style reference.
+
+--------------------------------------------------
+CHANGE 7 — USE THE SAME CAT ON THE LAST SLIDE
+--------------------------------------------------
+
+On the last onboarding/paywall slide:
+- use the same restored cat mascot in place of the other image
+
+Best case:
+- create a slight variation of the same cat with a thumbs up
+- but KEEP the exact same art style
+- same linework
+- same face style
+- same proportions
+- same aesthetic family
+
+If a thumbs-up variation is possible:
+- do that
+- but it must still clearly look like the same cat from the first onboarding slide
+
+If not:
+- use the same original cat as-is
+- but keep it consistent and premium
+
+Do NOT use a totally different mascot style.
+
+--------------------------------------------------
+WHAT TO KEEP
+--------------------------------------------------
+
+Keep:
+- the current Mewve brand
+- the overall onboarding structure except where explicitly changed
+- the settings page structure if it already works, but polish the profile section
+- the existing AI personalization logic
+- the premium cute aesthetic
+
+Do NOT:
+- redesign unrelated screens
+- add new profile-photo onboarding features
+- change the mascot style into something else
+- alter unrelated onboarding slides
+- break existing program-generation behaviour
+
+--------------------------------------------------
+ACCEPTANCE CRITERIA
+--------------------------------------------------
+
+Do not finish until all of these are true:
+
+1. In Settings, the profile section looks cleaner and less dodgy
+2. The camera/edit icon does NOT show until the user taps “Update Profile”
+3. After tapping “Update Profile”, the profile image editing control appears
+4. In edit mode, the user can still edit their exact age number
+5. After saving, the profile summary shows the correct age group label from onboarding, not the raw age
+6. Height in Update Profile supports both cm and ft/in
+7. Weight in Update Profile supports both kg and lb
+8. Switching height/weight units converts the displayed values correctly
+9. BMI in Update Profile is correct in both metric and imperial
+10. Switching from lb to kg does not break BMI
+11. The onboarding profile-picture selection feature at the start is removed
+12. The original attached cat mascot is restored to the first onboarding slide
+13. The last slide uses the same mascot style, ideally with a thumbs-up variation
+14. Nothing unrelated was unnecessarily redesigned or changed
+
+Final instruction:
+This is a precise revert + polish update.
+Be conservative, careful, and faithful to the original mascot art and intended profile/settings behaviour.

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- Base face -->
+  <path d="M60 110C87.6142 110 110 87.6142 110 60C110 32.3858 87.6142 10 60 10C32.3858 10 10 32.3858 10 60C10 87.6142 32.3858 110 60 110Z" fill="#F8FAFC"/>
+  <!-- Ears (Drooping) -->
+  <path d="M25 35L10 40L35 20C30 25 27 30 25 35Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M95 35L110 40L85 20C90 25 93 30 95 35Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M25 35L10 40L35 20" fill="#E2E8F0"/>
+  <path d="M95 35L110 40L85 20" fill="#E2E8F0"/>
+  <!-- Outline -->
+  <circle cx="60" cy="60" r="50" stroke="#CBD5E1" stroke-width="3"/>
+  <!-- Eyes (Concerned) -->
+  <circle cx="40" cy="55" r="5" fill="#475569"/>
+  <circle cx="80" cy="55" r="5" fill="#475569"/>
+  <path d="M35 48Q40 45 45 49" stroke="#475569" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M75 49Q80 45 85 48" stroke="#475569" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <!-- Nose/Mouth (Sad) -->
+  <path d="M57 68L60 71L63 68" stroke="#475569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M54 78Q60 72 66 78" stroke="#475569" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <!-- Sweat drop -->
+  <path d="M85 70C85 70 82 76 85 80C88 84 92 80 92 76C92 72 85 70 85 70Z" fill="#BAE6FD" opacity="0.8"/>
+</svg>

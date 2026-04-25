@@ -1,0 +1,102 @@
+Now I need to build the content engine behind the Daily Note card. The card should display a DIFFERENT message each day based on the user's context. Do not change any visual styling from the previous prompt — this is purely logic.
+
+CREATE A MESSAGE BANK:
+
+Create a new file (e.g., dailyNoteMessages.ts or .js) that exports a structured message bank organized by context categories. The bank should have the following categories, with the following number of messages per category:
+
+1. REST_DAY_MORNING (12 messages)
+2. REST_DAY_EVENING (8 messages)
+3. WORKOUT_DAY_MORNING (12 messages)
+4. WORKOUT_DAY_EVENING (8 messages)
+5. POST_WORKOUT (12 messages)
+6. COMEBACK_AFTER_MISS (8 messages) — shown when user returns after missing a scheduled day
+7. STREAK_MILESTONE_3 (4 messages) — shown on day 3 of a streak
+8. STREAK_MILESTONE_7 (4 messages) — shown on day 7 of a streak
+9. STREAK_MILESTONE_14 (4 messages)
+10. STREAK_MILESTONE_30 (4 messages)
+11. NEW_USER_DAY_1 (1 message, hardcoded special welcome)
+12. GENERIC_FALLBACK (6 messages) — used if no context matches
+
+MESSAGE STRUCTURE:
+
+Each message should be an object with two fields:
+- main: the primary message (max 14 words)
+- sub: the italic sub-message below it (max 16 words)
+
+TONE GUIDELINES (important — follow strictly):
+- Warm, quiet, gentle tone
+- NEVER peppy, hype, or gym-bro energy
+- NO exclamation marks on rest day or comeback messages
+- Avoid clichés like "You got this!" or "Crush it!"
+- Think "thoughtful friend leaving a note" not "fitness motivator"
+- Each message should feel personal and earned, not generic
+
+EXAMPLE MESSAGES TO GET THE TONE RIGHT:
+
+REST_DAY_MORNING example:
+  main: "Today is for softness. Your body is listening."
+  sub: "Rest is where the real work gets finished."
+
+WORKOUT_DAY_MORNING example:
+  main: "One session. That's all today asks of you."
+  sub: "Show up gently. The rest follows."
+
+POST_WORKOUT example:
+  main: "You chose to show up. That matters."
+  sub: "Small choices, stacked. This is how it builds."
+
+COMEBACK_AFTER_MISS example:
+  main: "Welcome back. Nothing was lost."
+  sub: "The body remembers. So does the habit."
+
+STREAK_MILESTONE_7 example:
+  main: "A full week of showing up for yourself."
+  sub: "Seven days of quiet proof."
+
+NEW_USER_DAY_1 example:
+  main: "You're here. That's already the hardest part."
+  sub: "Let's take this slowly, together."
+
+Please write all the messages following this tone. Draft them carefully — the quality of writing matters more than quantity.
+
+CONTEXT SELECTION LOGIC:
+
+Create a function called `getDailyNote(userContext)` that takes the user's current state and returns ONE message.
+
+The userContext object will include:
+- isRestDay: boolean
+- hasCompletedTodayWorkout: boolean
+- timeOfDay: "morning" | "afternoon" | "evening"
+- streakDays: number
+- missedYesterday: boolean
+- isNewUser: boolean (true if account is less than 24 hours old)
+- lastShownMessageIds: array of message IDs already shown this week (to avoid repeats)
+
+PRIORITY ORDER (check in this order, first match wins):
+1. If isNewUser → return NEW_USER_DAY_1
+2. If missedYesterday → return random from COMEBACK_AFTER_MISS
+3. If streakDays is exactly 3, 7, 14, or 30 → return random from the matching milestone bank
+4. If hasCompletedTodayWorkout → return random from POST_WORKOUT
+5. If isRestDay and timeOfDay is morning/afternoon → return random from REST_DAY_MORNING
+6. If isRestDay and timeOfDay is evening → return random from REST_DAY_EVENING
+7. If NOT isRestDay and timeOfDay is morning/afternoon → return random from WORKOUT_DAY_MORNING
+8. If NOT isRestDay and timeOfDay is evening → return random from WORKOUT_DAY_EVENING
+9. Fallback → return random from GENERIC_FALLBACK
+
+AVOID REPETITION:
+- The function should filter out messages whose IDs are in lastShownMessageIds before picking randomly
+- If all messages in a category have been shown, reset the filter for that category
+- Each message needs a stable unique ID (e.g., "rest_morning_01")
+
+DAILY CACHING:
+- The message should be picked ONCE per day and cached (use localStorage or equivalent)
+- Cache key should include the date (e.g., "daily_note_2026-04-23")
+- If user opens the app multiple times in the same day, they see the SAME message
+- At midnight, a new message is picked for the new day
+
+WIRE IT UP TO THE CARD:
+- The Daily Note card from the previous prompt should call getDailyNote() and display the returned main + sub text
+- The "DAY X · REST" or "DAY X · WORKOUT" label in the top-right corner should also be dynamic based on the user's current day number and rest/workout status
+- Format: "DAY {number} · {REST or WORKOUT or DONE}" — "DONE" shown if hasCompletedTodayWorkout is true
+
+Do not change any visual styling. This is purely the data + logic layer.

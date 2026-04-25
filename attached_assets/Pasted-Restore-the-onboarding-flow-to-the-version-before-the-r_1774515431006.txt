@@ -1,0 +1,102 @@
+Restore the onboarding flow to the version before the race-variety image change messed it up.
+
+Important:
+A recent image update changed the onboarding slides too much and broke the visual style I liked.
+I want you to restore the onboarding screens back to the earlier look and feel that was cleaner, softer, prettier, and more premium.
+
+Do not redesign the app from scratch.
+Do not change the overall CatFit aesthetic.
+Do not change the cat mascot style.
+Do not change the soft feminine premium vibe.
+This is mainly a visual restoration and refinement task for the onboarding slides.
+
+Main instruction:
+Revert the onboarding slides back to the earlier visual direction I liked BEFORE the race-variety image change, while keeping any improvements that still fit the original style.
+
+What got messed up:
+- the pictures on some onboarding slides changed too much
+- the original visual consistency was lost
+- the slides no longer feel like the earlier version I preferred
+
+Please restore the earlier direction for slides 2, 3, and 5.
+
+SLIDE 2
+This should be the age group slide.
+I want pictures of women that correspond to each age group option.
+Use the earlier style I had before, with realistic human women that feel premium and natural.
+They should look human and realistic, not fake-looking, not obviously AI-looking, and not overly stylized.
+Keep the layout elegant, simple, and visually consistent across all options.
+Do not make the images too busy.
+Use picture 1 as inspiration for the vibe and structure if it is available in the project context.
+
+SLIDE 3
+This is the goal selection slide.
+I want the same cat mascot image approach from before.
+Please restore the cat mascot visuals next to each goal option.
+
+For each option, show a cat mascot that matches the goal:
+- lose weight: same cute cat mascot with a before / after style idea, such as a softer heavier silhouette next to a slimmer version
+- get toned: a leaner, more sculpted, still cute cat mascot
+- feel healthier: a happier, healthier, more energized cat mascot
+- gain muscle: a more muscular cat mascot, but still cute and feminine in CatFit style
+
+Important:
+Do not make these mascots ugly, exaggerated, or childish.
+Keep them premium, cute, soft, and visually consistent with the existing CatFit mascot.
+This slide should feel like the version I liked before everything got messed up.
+
+SLIDE 5
+This should be the body type slide.
+Restore it to the earlier version I liked before the recent changes.
+I want realistic human body-type images in a premium, clean, tasteful style.
+The images should show the same general person/body presentation with different body-type variations, so the comparison feels visually consistent.
+Do not make them look fake or obviously AI-generated.
+Do not use shaming wording.
+Avoid terms like “plus-size” if they feel too blunt or off-brand.
+
+Use softer, more positive labels.
+For example, use body-type wording that feels supportive, gentle, and premium.
+Keep the tone non-judgmental and confidence-building.
+
+Possible softer naming direction:
+- Lean
+- Curvy
+- Soft
+- Athletic
+or another set of labels that feels elegant and kind
+
+But make sure the labels fit the CatFit tone and do not sound offensive or awkward.
+
+RESTORATION PRIORITY
+The most important thing is to restore:
+- the earlier onboarding beauty
+- the earlier consistency
+- the earlier premium feminine vibe
+- the earlier cute but polished CatFit feel
+
+WHAT TO KEEP
+Keep:
+- the CatFit branding
+- the soft color palette
+- the overall layout system
+- the cat mascot identity
+- the premium calm beginner-friendly tone
+
+WHAT TO UNDO
+Undo:
+- the messy or off-style visual changes from the race-variety image update
+- any image changes that made the slides feel inconsistent
+- any changes that made the onboarding feel less premium or less cohesive
+
+ENHANCE CAREFULLY
+You may improve the onboarding, but only in a way that supports the original version I liked.
+Enhance clarity, realism, polish, and consistency, but do not drift away from the earlier design direction.
+
+FINAL CHECK BEFORE FINISHING
+Before you finish, review slides 2, 3, and 5 and make sure:
+- they feel visually consistent with each other
+- they match the earlier CatFit onboarding style
+- they look premium and realistic
+- they do not look obviously AI-generated
+- slide 3 uses the cat mascot concept again
+- the overall result feels restored, not reinvented

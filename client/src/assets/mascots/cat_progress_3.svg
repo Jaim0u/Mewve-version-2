@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- Day 30: Large/Happiest -->
+  <circle cx="60" cy="60" r="55" fill="#FBCFE8" stroke="#F9A8D4" stroke-width="3"/>
+  <path d="M25 35L10 10L45 25" fill="#FBCFE8" stroke="#F9A8D4" stroke-width="3"/>
+  <path d="M95 35L110 10L75 25" fill="#FBCFE8" stroke="#F9A8D4" stroke-width="3"/>
+  <!-- Cheeks -->
+  <circle cx="30" cy="65" r="8" fill="#F472B6" opacity="0.7"/>
+  <circle cx="90" cy="65" r="8" fill="#F472B6" opacity="0.7"/>
+  <!-- Eyes Happy closed -->
+  <path d="M35 55Q43 45 50 55" stroke="#475569" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M70 55Q77 45 85 55" stroke="#475569" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <!-- Big open mouth -->
+  <path d="M50 70Q60 85 70 70Z" fill="#475569"/>
+  <path d="M54 75Q60 80 66 75Z" fill="#FCA5A5"/>
+</svg>

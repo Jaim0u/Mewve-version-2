@@ -1,0 +1,65 @@
+Additional requirement for exercise substitutions and exercise library depth:
+
+SUBSTITUTE RULE
+Every exercise in a workout must have a valid substitute exercise option.
+
+If no substitute currently exists for an exercise:
+- create one
+- add it to the exercise library
+- make sure it matches the same general purpose, target muscle group, and beginner-friendliness where possible
+
+This is very important:
+I do NOT want blank substitute fields or “no substitute available” unless it is truly unavoidable.
+The exercise library should be extensive enough that almost every exercise has at least one sensible substitute.
+
+EXERCISE LIBRARY DEPTH
+Please expand and structure the exercise library so it is extensive enough to support:
+- goal-based customization
+- age-based adjustments
+- beginner vs experienced variations
+- machine / dumbbell / simple beginner preferences
+- different muscle focus preferences
+- substitute options for almost all exercises
+
+That means the library needs enough depth across:
+- glutes
+- legs
+- hamstrings
+- quads
+- upper body push
+- upper body pull
+- shoulders
+- core
+- full body
+- cardio
+- lower-impact alternatives
+- joint-friendly alternatives
+- machine-based alternatives
+- simple beginner alternatives
+
+SUBSTITUTE MATCHING LOGIC
+When assigning a substitute, choose one that matches as closely as possible:
+1. same target muscle group
+2. similar movement pattern
+3. similar equipment category if possible
+4. similar difficulty level
+5. suitable for the user’s experience and profile
+
+Examples:
+- if barbell or more advanced variation is not suitable, offer a machine, dumbbell, or bodyweight alternative
+- if an exercise is too intense for a complete beginner or older user, give a safer/lower-impact substitute
+- if user selected machines preference, substitute should prefer machine-based options
+- if user selected simple beginner, substitute should be easier to understand and execute
+
+QUALITY REQUIREMENT
+The substitute system should make the app feel more complete and premium.
+It should not feel like substitutions were added randomly.
+Each substitute should feel like something a thoughtful trainer would actually recommend.
+
+ACCEPTANCE CRITERIA
+Do not finish until:
+- nearly every exercise has a valid substitute
+- if a substitute did not exist before, a new one is created
+- the exercise library is extensive enough to support substitutions properly
+- substitutes match the user’s preferences and training level
+- the substitute feature feels intentional, useful, and trainer-quality

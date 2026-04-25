@@ -1,0 +1,171 @@
+ultrathink.
+
+This is a PROGRAM GENERATION QUALITY FIX for Mewve.
+The UI looks better, but the generated programs are still cookie-cutter and NOT taking onboarding answers into account.
+
+Do NOT redesign the app.
+Keep the premium-cute Mewve aesthetic and existing layout patterns.
+Focus on the PROGRAM ENGINE, PERSONALISATION, TIME ESTIMATION, and SETTINGS-DRIVEN REGENERATION.
+
+PROBLEM (CURRENT BUG / FAILURE)
+When I test onboarding with different:
+- age groups (e.g., 18 vs 55)
+- experience levels (complete beginner vs comfortable)
+- goals (weight loss vs muscle gain)
+- favourite muscle focus
+- days per week
+- workout length
+…the program output is still basically the same.
+It is not using those inputs.
+
+REQUIRED OUTCOME
+Programs MUST be meaningfully different when users are different.
+ALL onboarding answers MUST influence:
+- weekly structure
+- exercise selection pool
+- sets/reps/rest/effort targets
+- cardio amount/type
+- warm-up/mobility emphasis
+- estimated workout time
+
+No two users with different profiles should end up with the same week plan unless their answers are essentially identical.
+
+STEP 1 — AUDIT AND FIX WIRING (MOST IMPORTANT)
+Find where onboarding answers are stored and where the plan is generated.
+Right now some answers are clearly not being used.
+Fix the program generator so it CONSUMES ALL of these fields:
+- age group
+- main goal + other goals
+- body type
+- height and weight
+- experience level (beginner / some experience / comfortable)
+- favourite muscle focus
+- days per week (2 / 3 / 4 / 5+)
+- preferred workout length (30 / 45 / 60)
+- preferred style (machines / dumbbells / mixed / simple beginner)
+- cardio preference (treadmill / bike / stair / elliptical / no preference)
+
+If any of these fields are missing from the stored model, add them.
+If they exist but aren’t used, wire them in.
+
+STEP 2 — CREATE A REAL PERSONALISATION ENGINE (RULES-FIRST)
+Implement a deterministic generator that:
+- uses templates + constraints + exercise scoring from a rich exercise library
+- outputs a WeekPlan (7 days) with workouts and rest days
+- produces DIFFERENT weekly splits for 2/3/4/5+ frequency
+- includes structured sections for each workout:
+  1) Warm-up (5–10 min, scaled by age and intensity)
+  2) Main lifts (multi-joint first)
+  3) Accessories
+  4) Core finisher
+  5) Cardio block if goal requires or user prefers
+  6) Short cooldown note
+
+Personalisation rules MUST be explicit:
+
+AGE GROUP RULES
+- Older age bands (e.g., 55+) should shift toward:
+  - lower impact cardio options and gentler progressions
+  - slightly longer warm-up and more mobility/balance touches
+  - conservative effort targets (avoid near-failure prescriptions)
+- Younger age bands can tolerate slightly higher intensity and complexity if experience level supports it.
+Do NOT prescribe exact weights in kg. Use effort guidance (RPE/RIR style).
+
+EXPERIENCE LEVEL RULES
+Beginner:
+- simpler movements, more machines, fewer total exercises
+- fewer hard sets, longer rest where needed, technique cues
+Some experience:
+- moderate variety, can include more free weights
+Comfortable:
+- higher complexity allowed, more volume, more challenging progressions
+
+GOAL RULES
+Weight loss:
+- include structured cardio minutes and/or dedicated cardio+mobility day depending on weekly frequency
+- keep resistance training to preserve/build muscle; do not turn everything into random circuits
+Muscle gain:
+- higher resistance training volume focus
+- cardio more optional/light (still allowed by preference)
+Feel healthier:
+- balanced strength + moderate cardio
+
+FAVOURITE MUSCLE FOCUS RULES
+- If glutes focus: ensure weekly glute priority (hip extension + abduction slots) while maintaining safe full-body balance
+- If core focus: include realistic core finishers 2–4x/week depending on frequency
+- If upper focus: increase upper volume but keep legs present
+- If full body: distribute evenly
+
+FREQUENCY RULES (2 / 3 / 4 / 5+)
+- 2 days/week: two complementary workouts (e.g., Upper+Core emphasis and Legs+Glutes emphasis)
+- 3 days/week: either Full Body A/B/C with rotating emphasis or Upper/Lower/Full depending on focus
+- 4 days/week: Upper/Lower split OR Glute-biased variant depending on focus
+- 5+ days/week (beginner-friendly): 3–4 strength days + 1–2 lighter days (low impact cardio + mobility + core). Avoid “hard lifting” every day.
+
+WORKOUT LENGTH RULES (ACCURATE)
+Workout length must be TRUE to the estimated time.
+Implement a time model and generate workouts to FIT into 30/45/60 minutes.
+This must include:
+- warm-up time
+- set execution time (based on reps)
+- rest time (varies by main lift vs accessory vs core)
+- transition/setup time between exercises
+- explicit cardio minutes when included
+Then:
+- iterate the workout generator until estimated time is within a tight tolerance (e.g., ±5 minutes)
+
+STEP 3 — SEEDED VARIETY WITHOUT RANDOMNESS CHAOS
+Implement “controlled variety” so programs feel unique:
+- Use seeded selection from exercise pools.
+- Seed is derived from (userId or local persistent id) + preferencesSignature + weekStartDate.
+- Two different users with different answers should reliably get different exercise selections.
+- The same user should not see the workout change randomly on refresh.
+
+STEP 4 — ADD A PERSONALISATION TRACE (SO WE CAN VERIFY IT’S WORKING)
+Add a developer-friendly “Personalisation Report” object to each generated WeekPlan:
+- show which onboarding inputs were used
+- show how they changed output (e.g., “Age 55+ → low-impact cardio, longer warm-up, conservative effort target”)
+- show computed targets:
+  - weekly strength volume target (beginner/moderate/high)
+  - weekly cardio minutes target
+  - effort target range (e.g., 2–4 reps in reserve)
+This can be hidden behind a small “Why this plan?” link or a dev flag, but it must exist so we can verify the generator is not ignoring inputs.
+
+STEP 5 — SETTINGS: CHANGE PROGRAM PREFERENCES + AUTO-REGENERATE
+In Settings, build a “Program Preferences” editor that includes:
+- experience level (beginner / some experience / comfortable)  **(required)**
+- goal
+- favourite muscle focus
+- days per week (including 5+)
+- workout length (30/45/60)
+- preferred style (machines/dumbbells/mixed/simple)
+- cardio preference
+
+Behaviour:
+- when the user changes preferences and taps Save:
+  - persist the new preferences
+  - automatically regenerate the weekly program using the new preferencesSignature
+  - update Home + weekly bar immediately
+- keep completed workouts/logs, but generate the new program going forward (do not wipe history)
+
+STEP 6 — AI LAYER (OPTIONAL BUT MUST FOLLOW RULES)
+If there is an AI generator layer, it MUST:
+- output strict JSON matching a schema
+- choose exercises ONLY from the app’s exercise library IDs
+- be validated (Zod); if invalid, fallback to deterministic generator
+- AI’s role is refinement (exercise swap suggestions, explanations), not ignoring constraints
+
+STEP 7 — ACCEPTANCE TESTS (NON-NEGOTIABLE)
+Implement automated tests or a simple dev test harness that proves:
+1) A 55-year-old beginner weight-loss user gets a noticeably different plan than a 22-year-old comfortable muscle-gain user.
+2) Changing experience level in Settings changes the plan in visible ways (exercise complexity, sets/reps/rest/effort targets).
+3) Estimated workout time is believable and fits the selected length (30/45/60) within ±5 minutes.
+4) Changing program preferences regenerates the week and updates the tappable weekly bar.
+
+FINAL QUALITY BAR
+Do not finish until:
+- ALL onboarding answers affect the plan
+- plans are not cookie-cutter
+- time estimates are computed and enforced by generation
+- settings changes regenerate the plan
+- the app still looks and feels like Mewve (premium cute), with no unrelated redesign

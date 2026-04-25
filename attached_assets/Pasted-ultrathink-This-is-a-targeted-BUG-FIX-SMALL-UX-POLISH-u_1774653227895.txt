@@ -1,0 +1,100 @@
+ultrathink.
+
+This is a targeted BUG FIX + SMALL UX POLISH update for Mewve.
+Do NOT redesign the app.
+Keep the premium-cute Mewve aesthetic, palette, mascot style, spacing, and overall layout.
+Only fix the issues explicitly listed below.
+
+BUG 1 — DUPLICATE EXERCISES APPEARING TWICE IN THE SAME WORKOUT
+Problem: Sometimes the same exercise shows up twice within a single workout (often in Accessories, e.g., Step Ups repeated).
+Required fix:
+- Ensure no workout contains the same exerciseId more than once across the entire workout (including across sections).
+- Use a Set-based uniqueness check (by exerciseId) during generation and also as a final “quality gate” assertion before saving the workout.
+- If the generator tries to add a duplicate:
+  1) pick a substitution exercise with the same movement pattern + same equipment preference + same muscle emphasis
+  2) if no valid substitute exists, reduce the accessory count rather than duplicating
+- If an exercise needs “more work”, represent it as extra sets on the SAME entry, not two separate exercise cards.
+
+BUG 2 — WORKOUT DETAILS MUST BE VIEWABLE/EDITABLE ANYTIME
+Problem: I cannot always view details of other workouts unless previous workouts are completed, and sometimes after finishing.
+Required fix:
+- Remove any route guards / conditional disables that prevent tapping into workouts based on completion order.
+- Users must be able to:
+  - view past workouts (even if completed) to look back at details
+  - view future workouts to preview
+  - edit past workouts (logs, notes, sets/reps, swaps) and future workouts (plan edits) as well
+- Completion state must NOT lock a workout from being opened or edited, unless explicitly required (it is NOT required).
+
+BUG 3 — FINISH & SAVE WORKOUT BUTTON OVERLAPS / IS TOO BIG IN REPLIT PREVIEW
+Problem: The “Finish and Save Workout” (or similar) bottom button is too big and content overlaps it (especially in the web preview).
+Required fix:
+- Make the bottom action bar responsive and not oversized on desktop.
+- Ensure the scroll content has enough bottom padding so it never hides behind the bottom bar.
+- Use safe-area bottom padding to avoid overlap on real phones too.
+- The Home screen must not overlap the workout screen’s bottom bar at any breakpoint.
+
+BUG 4 — REMOVE GREEN STAR ANIMATION WHEN LOGGING A SET
+Problem: Green star animation appears when ticking a set.
+Required fix:
+- Remove this animation entirely across the app.
+- Keep logging interaction clean and premium (no burst/star/confetti).
+
+FEATURE 1 — KG / LB UNIT TOGGLE IN SET LOGGING
+Required:
+- Add a user setting for weight units: kg or lb.
+- Also allow switching unit from within the set logger UI (optional shortcut), but the source of truth is Settings.
+- Persist preference in local storage.
+- Ensure logged weights display consistently.
+Implementation guidance:
+- Store weight values in a canonical unit (kg is fine), and convert for display/input when user selects lb.
+- Never lose or corrupt previous logs when switching units.
+
+FEATURE 2 — NOTES FOR EACH EXERCISE
+Required:
+- Add a notes field for each exercise inside a workout (per workout instance).
+- Notes should be editable and stored locally.
+- Notes should appear on the Exercise Detail / logger screen in a clean compact way (not cluttered).
+- Notes must be accessible for past workouts as well.
+
+UI CHANGE 1 — REST / RECOVERY DAY ICON
+Problem: Rest day uses a coffee icon.
+Required fix:
+- Replace it with a cute sleeping/curled-up cat icon that matches the existing mascot aesthetic.
+- Keep it premium-cute and consistent with Mewve.
+
+BUG 5 — TODAY’S FOCUS MUST FOLLOW CALENDAR DAY (NOT ADVANCE WHEN COMPLETED)
+Problem: After completing today’s workout, Today’s Focus sometimes moves to the next workout immediately.
+Required behaviour:
+- Today’s Focus is determined ONLY by the current calendar day (device local date).
+- If today’s workout is completed, the Today card should show “Completed ✅” but still remain the same workout until the calendar day changes.
+- It must only advance to the next day when the actual date changes.
+- Users must be able to visit past/future days in the weekly bar to handle missed workouts.
+
+REQUIRED SUPPORTING UX
+- Weekly program bar: user can tap any day to preview that day’s workout.
+- If a user missed a workout, they can go back to that day and complete it later.
+- Completion should be tracked per scheduled workout day, with a completion timestamp. Do not force the week to “auto-reschedule” unless user explicitly edits it.
+
+BUG 6 — EXERCISE LIBRARY PLAY BUTTON MISALIGNED ON LONG DESCRIPTIONS
+Problem: In the exercise library, play buttons are out of alignment because descriptions can be long.
+Required fix:
+- Adjust the card layout so the play button is always aligned consistently.
+- Use a fixed right-side column for the play button.
+- Clamp the description text to a max number of lines (e.g., 2 lines) so it doesn’t push the layout.
+- Keep the design premium and consistent.
+
+ACCEPTANCE CHECKLIST (DO NOT FINISH UNTIL PASSING)
+1) No exercise duplicates within the same workout (no repeated exerciseId).
+2) I can open and view any workout day (past/present/future) regardless of completion order.
+3) I can edit past workouts and future workouts (logs, notes, swaps) without being blocked.
+4) Finish/Save bottom bar is responsive and never overlaps content in Replit preview or phone sizes.
+5) Green star animation is gone.
+6) kg/lb toggle exists, persists, and does not break old logs.
+7) Notes per exercise exist, persist, and show for past workouts.
+8) Rest day icon is sleeping cat (matching mascot style).
+9) Today’s Focus stays on today’s scheduled workout even after completion, and only changes when the date changes.
+10) Exercise library play buttons align properly even with long descriptions.
+
+Do not redesign anything else.
+Do not change the Mewve brand aesthetic.
+Only implement the changes above and verify them in the preview.
